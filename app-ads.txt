@@ -10,6 +10,9 @@
 # (ca-app-pub-5979918176742984/...). Apps that use it:
 #   - CubeSnap: Rubik Solver 3D   (com.takaction.cubesnap)  rewarded + banner
 #   - Little Passport / Hộ Chiếu Nhí (vn.hochieunhi.app)    interstitial + rewarded, child-directed
+#   - Paperly: PDF Document Scanner (com.takaction.paperly) banner + rewarded (free version).
+#     Its source still uses Google's TEST AdMob IDs; this line covers it only if the real
+#     Paperly ad units are created under this same AdMob account (pub-5979918176742984).
 google.com, pub-5979918176742984, DIRECT, f08c47fec0942fa0
 
 # Apps with no ads (nothing to list):

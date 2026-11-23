@@ -228,6 +228,65 @@ APPS = {
                        "Luôn kiểm tra nhãn gốc và hỏi dược sĩ hoặc bác sĩ khi chưa chắc.")],
         },
     },
+    # ------------------------------------------------------------------ Paperly
+    "paperly": {
+        "name": "Paperly: PDF Document Scanner",
+        "icon": "../../assets/paperly.png",
+        "en": {
+            "collect": [
+                "<b>Your documents stay on your device.</b> Photos you take or import, scanned pages, the PDFs you create, text recognised by OCR and signatures you draw are processed and stored on your device. We have no account system and we do not upload your documents to our servers or to any cloud.",
+                "<b>On-device text recognition.</b> OCR runs on your device with Google ML Kit’s bundled model.",
+                "<b>Advertising data (Google AdMob, free version).</b> To show and measure ads, Google’s SDK may collect your advertising ID, approximate location (derived from your IP address), ad interactions and diagnostic information.",
+                "<b>Purchase status.</b> Payments for Paperly Pro are handled by Google Play. We never receive or store your card details; the app only learns whether your Pro purchase or subscription is active.",
+                "<b>No analytics.</b> The current version includes no analytics or crash-reporting service.",
+            ],
+            "local": ["Your scans, PDFs, OCR text, saved signature, library and settings."],
+            "perms": [
+                "<b>Camera</b> — only to photograph documents. Images are not sent anywhere by the app.",
+                "<b>Photo picker</b> — importing from your gallery uses the Android photo picker, so the app only receives the photos you select, not your whole library.",
+                "<b>Internet and network state, Advertising ID</b> — added by Google’s ad and billing libraries, used to show ads and process purchases.",
+                "Saving a PDF to Downloads uses Android’s standard storage API and needs no extra permission.",
+            ],
+            "services": [
+                "<b>Ads.</b> The free version shows ads served by Google AdMob (banner and rewarded). In the EEA, the UK and other regions that require it, the app asks for your consent before requesting ads, and you can change your choice later in the app. You can reset your advertising ID or opt out of personalised ads in Android Settings > Google > Ads. Paperly Pro removes ads.",
+                "<b>Rewarded ads.</b> You can watch a short ad to unlock features such as OCR, compression, signing or password protection for a limited time.",
+                "<b>Pro purchases.</b> Paperly Pro is offered as a monthly or yearly subscription (with a free trial where available) or as a one-time purchase, through Google Play Billing. Subscriptions renew automatically until you cancel them in Google Play > Payments & subscriptions.",
+            ],
+            "children": "Paperly is not directed to children under 13, and we do not knowingly collect personal information from them.",
+            "extra": [
+                ("Deleting your documents",
+                 "Your documents remain on your device until you delete them in the app or uninstall it. Because we hold no copy, we cannot recover them for you. "
+                 "If you share a PDF (for example by email or a messaging app), it goes to the app you choose; that is your decision and this policy does not cover that app."),
+            ],
+        },
+        "vi": {
+            "collect": [
+                "<b>Tài liệu của bạn ở lại trên máy.</b> Ảnh bạn chụp hoặc nhập, các trang đã quét, file PDF bạn tạo, văn bản nhận dạng bằng OCR và chữ ký bạn vẽ được xử lý và lưu ngay trên máy. Chúng tôi không có hệ thống tài khoản và không tải tài liệu của bạn lên máy chủ hay đám mây.",
+                "<b>Nhận dạng chữ ngay trên máy.</b> OCR chạy trên thiết bị bằng mô hình Google ML Kit đóng gói sẵn.",
+                "<b>Dữ liệu quảng cáo (Google AdMob, bản miễn phí).</b> Để hiển thị và đo lường quảng cáo, SDK của Google có thể thu thập mã quảng cáo, vị trí gần đúng (suy ra từ địa chỉ IP), tương tác với quảng cáo và thông tin chẩn đoán.",
+                "<b>Trạng thái mua hàng.</b> Thanh toán cho Paperly Pro do Google Play xử lý. Chúng tôi không nhận và không lưu thông tin thẻ; ứng dụng chỉ biết gói Pro của bạn còn hiệu lực hay không.",
+                "<b>Không phân tích.</b> Phiên bản hiện tại không có dịch vụ phân tích hay báo cáo sự cố.",
+            ],
+            "local": ["Bản quét, file PDF, văn bản OCR, chữ ký đã lưu, thư viện và cài đặt của bạn."],
+            "perms": [
+                "<b>Camera</b> — chỉ để chụp tài liệu. Ứng dụng không gửi ảnh đi đâu.",
+                "<b>Trình chọn ảnh</b> — nhập ảnh từ thư viện dùng trình chọn ảnh của Android, nên ứng dụng chỉ nhận những ảnh bạn chọn, không truy cập toàn bộ thư viện.",
+                "<b>Internet và trạng thái mạng, mã quảng cáo</b> — do thư viện quảng cáo và thanh toán của Google thêm vào, dùng để hiển thị quảng cáo và xử lý giao dịch.",
+                "Lưu PDF vào Downloads dùng API lưu trữ chuẩn của Android, không cần quyền thêm.",
+            ],
+            "services": [
+                "<b>Quảng cáo.</b> Bản miễn phí hiển thị quảng cáo do Google AdMob cung cấp (banner và quảng cáo có thưởng). Tại EEA, Vương quốc Anh và các nơi yêu cầu, ứng dụng hỏi sự đồng ý của bạn trước khi yêu cầu quảng cáo, và bạn có thể đổi lại trong ứng dụng. Bạn có thể đặt lại mã quảng cáo hoặc tắt quảng cáo cá nhân hóa trong Cài đặt Android > Google > Quảng cáo. Paperly Pro không có quảng cáo.",
+                "<b>Quảng cáo có thưởng.</b> Bạn có thể xem một quảng cáo ngắn để mở khóa tạm thời các tính năng như OCR, nén PDF, ký tên hoặc đặt mật khẩu.",
+                "<b>Mua gói Pro.</b> Paperly Pro được bán theo gói đăng ký tháng hoặc năm (có dùng thử miễn phí ở nơi hỗ trợ) hoặc mua một lần, qua Google Play Billing. Gói đăng ký tự động gia hạn cho đến khi bạn hủy trong Google Play > Thanh toán và gói đăng ký.",
+            ],
+            "children": "Paperly không dành cho trẻ dưới 13 tuổi và chúng tôi không cố ý thu thập thông tin cá nhân của các em.",
+            "extra": [
+                ("Xóa tài liệu của bạn",
+                 "Tài liệu nằm trên máy cho đến khi bạn xóa trong ứng dụng hoặc gỡ ứng dụng. Vì chúng tôi không giữ bản sao, chúng tôi không khôi phục được giúp bạn. "
+                 "Khi bạn chia sẻ PDF (qua email, ứng dụng nhắn tin...), file đi tới ứng dụng bạn chọn; đó là quyết định của bạn và chính sách này không bao gồm ứng dụng đó."),
+            ],
+        },
+    },
 }
 
 UI = {
