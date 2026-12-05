@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Takaction — Phát triển ứng dụng di động</title>
-<meta name="description" content="Takaction phát triển ứng dụng di động: CubeSnap, Number Garden, Krog và các ứng dụng sắp ra mắt. Hiện có trên Android, iOS trong kế hoạch.">
+<meta name="description" content="Takaction phát triển ứng dụng di động: CubeSnap, Number Garden, Krog và các ứng dụng sắp ra mắt. Hiện có trên Android, bản iOS sắp ra mắt.">
 <meta property="og:title" content="Takaction — Mobile app development">
-<meta property="og:description" content="CubeSnap, Number Garden, Krog: mobile apps from Takaction. Available on Android, iOS planned.">
+<meta property="og:description" content="CubeSnap, Number Garden, Krog: mobile apps from Takaction. Available on Android, iOS coming soon.">
 <meta property="og:image" content="https://play-lh.googleusercontent.com/OvPdxmJCWSexl_tgQmnTSdyYLT9wTX6oHIbKTadTt9m3tWle9iJzQ1WpBR8guaLyL7EN=s512">
 <meta name="theme-color" content="#0f1b2d">
 <link rel="icon" type="image/png" href="assets/logo-64.png">
@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="Takaction">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Takaction — Mobile app development">
-<meta name="twitter:description" content="CubeSnap, Number Garden, Krog: mobile apps from Takaction. Available on Android, iOS planned.">
+<meta name="twitter:description" content="CubeSnap, Number Garden, Krog: mobile apps from Takaction. Available on Android, iOS coming soon.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -24,7 +24,7 @@
     {
       "@type": "Organization",
       "name": "Takaction",
-      "description": "Mobile app development: Android apps today, iOS planned.",
+      "description": "Mobile app development: Android apps today, iOS coming soon.",
       "logo": "https://play-lh.googleusercontent.com/OvPdxmJCWSexl_tgQmnTSdyYLT9wTX6oHIbKTadTt9m3tWle9iJzQ1WpBR8guaLyL7EN=s512",
       "sameAs": ["https://play.google.com/store/apps/dev?id=4733093585231168003"],
       "email": "takcationsupport@gmail.com"
@@ -126,12 +126,14 @@
   .btn.ghost { border-color: var(--line); background: var(--surface); }
   .btn svg { width: 18px; height: 18px; }
 
-  .stack { position: relative; height: 340px; }
-  .stack .ic { position: absolute; width: 168px; height: 168px; border-radius: 38px; box-shadow: var(--shadow); border: 4px solid var(--surface); object-fit: cover; }
-  .stack .ic:nth-child(1) { left: 6%; top: 8%; transform: rotate(-9deg); }
-  .stack .ic:nth-child(2) { right: 4%; top: 0; transform: rotate(7deg); }
-  .stack .ic:nth-child(3) { left: 30%; bottom: 0; transform: rotate(-2deg); width: 188px; height: 188px; }
-  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } .stack { height: 280px; } .stack .ic { width: 130px; height: 130px; } .stack .ic:nth-child(3){ width:150px; height:150px; } }
+  .stack { display: grid; grid-template-columns: repeat(3, minmax(0, 140px)); gap: 26px 18px; justify-content: center; }
+  .stack .ic { width: 100%; aspect-ratio: 1; border-radius: 24%; box-shadow: var(--shadow); border: 4px solid var(--surface); object-fit: cover; transform: rotate(-7deg); }
+  .stack .ic:nth-child(even) { transform: rotate(6deg); }
+  .stack .ic:nth-child(3n+2) { translate: 0 22px; }
+  .stack { padding-bottom: 22px; }
+  .stack .ss { display: grid; place-items: center; background: linear-gradient(135deg, #7a4dff, #4b2fd1); }
+  .stack .ss svg { width: 58%; height: 58%; }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
 
   /* stats */
   .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-bottom: 24px; }
@@ -153,22 +155,29 @@
   .app h3 { font-size: clamp(1.5rem, 3.2vw, 2.2rem); font-weight: 800; }
   .app .desc { color: var(--muted); margin-top: 6px; max-width: 60ch; }
   .btn.play { background: var(--ink); color: var(--bg); white-space: nowrap; }
+  .stores { display: flex; flex-direction: column; gap: 10px; align-items: stretch; text-align: center; }
+  .btn.store { justify-content: center; white-space: nowrap; }
+  .btn.store small { display: inline-block; margin-left: 8px; font-size: .75rem; font-weight: 500; }
+  .btn.store.off { opacity: .6; cursor: default; }
+  .btn.store.off:hover { transform: none; }
+  .btn.store:not(.off) small { display: none; }
   .feats { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 28px; margin: 28px 0 24px; }
   .feats li { display: flex; gap: 10px; align-items: flex-start; font-size: .97rem; }
   .feats li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 4px; border-radius: 6px; background: var(--c); opacity: .9; clip-path: polygon(14% 52%, 0 66%, 38% 100%, 100% 22%, 84% 8%, 38% 70%); }
   .app h3 small { font: 600 .9rem var(--font-body); color: var(--muted); letter-spacing: 0; margin-left: 6px; }
-  .badge { align-self: start; background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); font-weight: 700; font-size: .85rem; padding: 8px 14px; border-radius: 999px; white-space: nowrap; border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); }
   .icon-ss { width: 96px; height: 96px; border-radius: 24px; display: grid; place-items: center; background: linear-gradient(135deg, #7a4dff, #4b2fd1); box-shadow: 0 8px 20px -8px rgba(0,0,0,.35); }
-  @media (max-width: 720px) { .icon-ss { width: 72px; height: 72px; border-radius: 18px; } .icon-ss svg { width: 38px; height: 38px; } .app-top .badge { grid-column: 1 / -1; justify-self: start; } }
+  @media (max-width: 720px) { .icon-ss { width: 72px; height: 72px; border-radius: 18px; } .icon-ss svg { width: 38px; height: 38px; } }
   .app-links { margin: 0 0 14px; font-size: .92rem; font-weight: 600; }
   .app-links a { color: var(--muted); text-underline-offset: 3px; }
   .app-links a:hover { color: var(--ink); }
   footer nav { display: flex; gap: 16px; flex-wrap: wrap; }
   .shots { display: flex; gap: 14px; overflow-x: auto; padding: 4px 2px 14px; scroll-snap-type: x proximity; scrollbar-width: thin; }
+  .shots.wide img { height: 260px; }
+  @media (max-width: 720px) { .shots.wide img { height: 170px; } }
   .shots img { height: 420px; width: auto; border-radius: 18px; border: 1px solid var(--line); scroll-snap-align: start; flex: none; background: var(--bg); }
   @media (max-width: 720px) {
     .app-top { grid-template-columns: auto 1fr; }
-    .app-top .btn { grid-column: 1 / -1; justify-content: center; }
+    .app-top .btn, .app-top .stores { grid-column: 1 / -1; justify-content: center; }
     .app-top img.icon { width: 72px; height: 72px; border-radius: 18px; }
     .shots img { height: 320px; }
   }
@@ -189,11 +198,6 @@
   .contact .btn { background: #fff; color: #1b1613; }
   .contact .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
   .contact .btn.outline { background: transparent; color: #fff; border-color: rgba(255,255,255,.7); }
-  .plats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
-  .plat { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-weight: 700; font-size: .9rem; }
-  .plat b { font-weight: 500; color: var(--muted); font-size: .82rem; }
-  .plat i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
-  .plat.on i { background: var(--green); }
 
   footer { padding: 36px 0 48px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); margin-top: 56px; }
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
@@ -228,30 +232,30 @@
     <div>
       <span class="eyebrow" data-i18n="eyebrow">● Phát triển ứng dụng di động</span>
       <h1 data-i18n-html="h1">Ứng dụng di động, <em>làm kỹ</em> từng chi tiết.</h1>
-      <p class="lead" data-i18n="lead">Takaction thiết kế và phát triển ứng dụng di động, từ công cụ hỗ trợ thị lực cho người lớn tuổi đến ứng dụng học tập cho trẻ em. Hiện có trên Android, iOS là bước tiếp theo.</p>
+      <p class="lead" data-i18n="lead">Takaction thiết kế và phát triển ứng dụng di động, từ công cụ hỗ trợ thị lực cho người lớn tuổi đến ứng dụng học tập cho trẻ em.</p>
       <div class="cta">
         <a class="btn primary" href="#apps"><span data-i18n="cta_apps">Xem ứng dụng</span></a>
         <a class="btn ghost" href="https://play.google.com/store/apps/dev?id=4733093585231168003" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19a1 1 0 0 0 1.5.86L21 12 5.5 1.64A1 1 0 0 0 4 2.5z"/></svg>
           Google Play
         </a>
-      </div>
-      <div class="plats" role="list">
-        <span class="plat on" role="listitem"><i></i>Android <b data-i18n="plat_now">Đã phát hành</b></span>
-        <span class="plat" role="listitem"><i></i>iOS <b data-i18n="plat_next">Sắp tới</b></span>
+        <a class="btn ghost store off" data-store="ios.dev" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9s-1.900-.9-3.200-.8c-1.600 0-3.100 1-4 2.400-1.700 3-.4 7.300 1.200 9.700.8 1.200 1.800 2.500 3 2.400 1.200 0 1.700-.8 3.200-.8s1.900.8 3.200.8 2.200-1.200 3-2.300c.9-1.300 1.300-2.700 1.300-2.700s-2.600-1-2.600-4zM14 5.600c.7-.8 1.100-2 1-3.100-1 0-2.200.7-2.900 1.500-.6.7-1.200 1.900-1 3 1.100.1 2.200-.6 2.900-1.400z"/></svg><span>App Store<small data-i18n="soon">Sắp ra mắt</small></span></a>
       </div>
     </div>
     <div class="stack" aria-hidden="true">
       <img class="ic" alt="" src="https://play-lh.googleusercontent.com/lTiqbnicWCLmoQe8ysFGA5iKYje95dNi24FUyRQKBpumkAUPPanMRlsP-Hi38fJR5f1R8d-HChP2eJJidkR9i5g=s256">
       <img class="ic" alt="" src="https://play-lh.googleusercontent.com/efFogaojQLZTU2l4gcl7fK_J6Oy2XItsgWCTWgjhVXs4RflQm3CX4ubGd8LuAC4BnmoQbB7SofJMRZ0SnJJd=s256">
       <img class="ic" alt="" src="https://play-lh.googleusercontent.com/vMjdjoHlemN3kQSCp13_SDLQ7jFMx2CPdaeStYVXHySU-NFSlIuxtX2i_4VjFrzdVbjKvTjVy-yrIxrZKBv9=s256">
+      <img class="ic" alt="" src="assets/ho-chieu-nhi.png">
+      <span class="ic ss"><svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 24s7.5-13 21-13 21 13 21 13-7.5 13-21 13S3 24 3 24z"/><circle cx="24" cy="24" r="6.5"/></svg></span>
+      <img class="ic" alt="" src="assets/paperly.png">
     </div>
   </div>
 
   <div class="wrap strip reveal">
-    <div><b>3</b><span data-i18n="s1">ứng dụng trên Google Play</span></div>
-    <div><b data-i18n="s2v">3 lĩnh vực</b><span data-i18n="s2">Puzzle · Giáo dục trẻ em · Thư giãn</span></div>
-    <div><b data-i18n="s3v">Android · iOS</b><span data-i18n="s3">Android đã phát hành, iOS trong kế hoạch</span></div>
+    <div><b>3</b><span data-i18n="s1">ứng dụng đã lên Google Play, 3 ứng dụng sắp ra mắt</span></div>
+    <div><b data-i18n="s2v">5 lĩnh vực</b><span data-i18n="s2">Puzzle · Giáo dục · Thư giãn · Hỗ trợ thị lực · Tài liệu</span></div>
+    <div><b data-i18n="s3v">Android · iOS</b><span data-i18n="s3">Nền tảng chúng tôi phát triển</span></div>
   </div>
 
   <section id="apps">
@@ -270,7 +274,10 @@
             <h3>CubeSnap: Rubik Solver 3D</h3>
             <p class="desc" data-i18n="cube_d">Quét khối Rubik trong vài giây và giải từng bước với hướng dẫn 3D cùng AI Coach.</p>
           </div>
-          <a class="btn play" href="https://play.google.com/store/apps/details?id=com.takaction.cubesnap" target="_blank" rel="noopener" data-i18n="get">Tải trên Google Play</a>
+          <div class="stores">
+            <a class="btn play" href="https://play.google.com/store/apps/details?id=com.takaction.cubesnap" target="_blank" rel="noopener" data-i18n="get">Tải trên Google Play</a>
+            <a class="btn ghost store off" data-store="ios.cubesnap" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9s-1.900-.9-3.200-.8c-1.600 0-3.100 1-4 2.400-1.700 3-.4 7.300 1.200 9.700.8 1.200 1.800 2.500 3 2.400 1.200 0 1.700-.8 3.200-.8s1.900.8 3.200.8 2.200-1.200 3-2.300c.9-1.300 1.300-2.700 1.300-2.700s-2.600-1-2.600-4zM14 5.600c.7-.8 1.100-2 1-3.100-1 0-2.200.7-2.900 1.500-.6.7-1.200 1.900-1 3 1.100.1 2.200-.6 2.900-1.400z"/></svg><span>App Store<small data-i18n="soon">Sắp ra mắt</small></span></a>
+          </div>
         </div>
         <ul class="feats">
           <li data-i18n="cube_f1">Quét khối bằng camera: chỉ cần xoay trước ống kính, CubeSnap tự đọc màu</li>
@@ -297,7 +304,10 @@
             <h3>Number Garden: Math for Kids</h3>
             <p class="desc" data-i18n="ng_d">Đếm, cộng, trừ cho bé từ 5 tuổi qua các câu đố ô chữ toán học. Không quảng cáo.</p>
           </div>
-          <a class="btn play" href="https://play.google.com/store/apps/details?id=com.leruyn.vuonso" target="_blank" rel="noopener" data-i18n="get">Tải trên Google Play</a>
+          <div class="stores">
+            <a class="btn play" href="https://play.google.com/store/apps/details?id=com.leruyn.vuonso" target="_blank" rel="noopener" data-i18n="get">Tải trên Google Play</a>
+            <a class="btn ghost store off" data-store="ios.numbergarden" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9s-1.900-.9-3.200-.8c-1.600 0-3.100 1-4 2.400-1.700 3-.4 7.300 1.200 9.700.8 1.200 1.800 2.500 3 2.400 1.200 0 1.700-.8 3.200-.8s1.900.8 3.200.8 2.200-1.200 3-2.300c.9-1.300 1.300-2.700 1.300-2.700s-2.600-1-2.600-4zM14 5.600c.7-.8 1.100-2 1-3.100-1 0-2.200.7-2.900 1.500-.6.7-1.200 1.900-1 3 1.100.1 2.200-.6 2.900-1.400z"/></svg><span>App Store<small data-i18n="soon">Sắp ra mắt</small></span></a>
+          </div>
         </div>
         <ul class="feats">
           <li data-i18n="ng_f1">Đếm, cộng, trừ dành cho bé từ 5 tuổi</li>
@@ -324,7 +334,10 @@
             <h3>Krog: Caveman Stress Relief</h3>
             <p class="desc" data-i18n="kg_d">Đập đá, vẽ lên vách hang, đọc lời thông thái của người tiền sử. Stress tan chảy.</p>
           </div>
-          <a class="btn play" href="https://play.google.com/store/apps/details?id=com.ruyn.krog" target="_blank" rel="noopener" data-i18n="get">Tải trên Google Play</a>
+          <div class="stores">
+            <a class="btn play" href="https://play.google.com/store/apps/details?id=com.ruyn.krog" target="_blank" rel="noopener" data-i18n="get">Tải trên Google Play</a>
+            <a class="btn ghost store off" data-store="ios.krog" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9s-1.900-.9-3.200-.8c-1.600 0-3.100 1-4 2.400-1.700 3-.4 7.300 1.200 9.700.8 1.200 1.800 2.500 3 2.400 1.200 0 1.700-.8 3.200-.8s1.900.8 3.200.8 2.200-1.200 3-2.300c.9-1.300 1.300-2.700 1.300-2.700s-2.600-1-2.600-4zM14 5.600c.7-.8 1.100-2 1-3.100-1 0-2.200.7-2.900 1.500-.6.7-1.200 1.900-1 3 1.100.1 2.200-.6 2.900-1.400z"/></svg><span>App Store<small data-i18n="soon">Sắp ra mắt</small></span></a>
+          </div>
         </div>
         <ul class="feats">
           <li data-i18n="kg_f1">Đập đá cho hả giận</li>
@@ -350,7 +363,10 @@
             <h3>Hộ Chiếu Nhí <small>Little Passport</small></h3>
             <p class="desc" data-i18n="hcn_d">Bé bay vòng quanh thế giới để học địa lý: tô cờ, nhận món ăn, giải đố và sưu tập con dấu hộ chiếu.</p>
           </div>
-          <span class="badge" data-i18n="soon">Sắp ra mắt</span>
+          <div class="stores">
+            <a class="btn ghost store off" data-store="play.hochieunhi" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19a1 1 0 0 0 1.5.86L21 12 5.5 1.64A1 1 0 0 0 4 2.5z"/></svg><span>Google Play<small data-i18n="soon">Sắp ra mắt</small></span></a>
+            <a class="btn ghost store off" data-store="ios.hochieunhi" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9s-1.900-.9-3.200-.8c-1.600 0-3.100 1-4 2.400-1.700 3-.4 7.300 1.200 9.700.8 1.200 1.800 2.500 3 2.400 1.200 0 1.700-.8 3.200-.8s1.900.8 3.200.8 2.200-1.200 3-2.300c.9-1.300 1.300-2.700 1.300-2.700s-2.600-1-2.600-4zM14 5.600c.7-.8 1.100-2 1-3.100-1 0-2.200.7-2.900 1.500-.6.7-1.200 1.900-1 3 1.100.1 2.200-.6 2.900-1.400z"/></svg><span>App Store<small data-i18n="soon">Sắp ra mắt</small></span></a>
+          </div>
         </div>
         <ul class="feats">
           <li data-i18n="hcn_f1">Tô cờ, món ăn và đố vui về hàng trăm điểm đến</li>
@@ -360,6 +376,17 @@
           <li data-i18n="hcn_f5">Không thu thập thông tin cá nhân của bé</li>
         </ul>
         <p class="app-links"><a href="privacy/ho-chieu-nhi/" data-i18n="policy">Chính sách quyền riêng tư</a></p>
+        <div class="shots wide" tabindex="0" aria-label="Little Passport screenshots">
+          <img loading="lazy" alt="Little Passport screenshot 1" width="960" height="540" data-shot="hochieunhi/*/01-onboarding.webp" src="assets/shots/hochieunhi/vi/01-onboarding.webp">
+          <img loading="lazy" alt="Little Passport screenshot 2" width="960" height="540" data-shot="hochieunhi/*/02-globe.webp" src="assets/shots/hochieunhi/vi/02-globe.webp">
+          <img loading="lazy" alt="Little Passport screenshot 3" width="960" height="540" data-shot="hochieunhi/*/03-fly.webp" src="assets/shots/hochieunhi/vi/03-fly.webp">
+          <img loading="lazy" alt="Little Passport screenshot 4" width="960" height="540" data-shot="hochieunhi/*/04-hub.webp" src="assets/shots/hochieunhi/vi/04-hub.webp">
+          <img loading="lazy" alt="Little Passport screenshot 5" width="960" height="540" data-shot="hochieunhi/*/05-paint.webp" src="assets/shots/hochieunhi/vi/05-paint.webp">
+          <img loading="lazy" alt="Little Passport screenshot 6" width="960" height="540" data-shot="hochieunhi/*/06-food.webp" src="assets/shots/hochieunhi/vi/06-food.webp">
+          <img loading="lazy" alt="Little Passport screenshot 7" width="960" height="540" data-shot="hochieunhi/*/07-quiz.webp" src="assets/shots/hochieunhi/vi/07-quiz.webp">
+          <img loading="lazy" alt="Little Passport screenshot 8" width="960" height="540" data-shot="hochieunhi/*/08-passport.webp" src="assets/shots/hochieunhi/vi/08-passport.webp">
+          <img loading="lazy" alt="Little Passport screenshot 9" width="960" height="540" data-shot="hochieunhi/*/09-parent.webp" src="assets/shots/hochieunhi/vi/09-parent.webp">
+        </div>
       </article>
 
       <!-- Smart Sight Assistant (coming soon) -->
@@ -373,7 +400,10 @@
             <h3>Smart Sight Assistant</h3>
             <p class="desc" data-i18n="ss_d">Quét nhãn sản phẩm để đọc to hạn dùng, hướng dẫn và chất gây dị ứng, dành cho người mắt kém.</p>
           </div>
-          <span class="badge" data-i18n="soon">Sắp ra mắt</span>
+          <div class="stores">
+            <a class="btn ghost store off" data-store="play.smartsight" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19a1 1 0 0 0 1.5.86L21 12 5.5 1.64A1 1 0 0 0 4 2.5z"/></svg><span>Google Play<small data-i18n="soon">Sắp ra mắt</small></span></a>
+            <a class="btn ghost store off" data-store="ios.smartsight" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9s-1.900-.9-3.200-.8c-1.600 0-3.100 1-4 2.400-1.700 3-.4 7.300 1.200 9.700.8 1.200 1.800 2.500 3 2.400 1.200 0 1.700-.8 3.200-.8s1.900.8 3.200.8 2.200-1.200 3-2.300c.9-1.300 1.300-2.700 1.300-2.700s-2.600-1-2.600-4zM14 5.600c.7-.8 1.100-2 1-3.100-1 0-2.200.7-2.900 1.500-.6.7-1.200 1.900-1 3 1.100.1 2.200-.6 2.900-1.400z"/></svg><span>App Store<small data-i18n="soon">Sắp ra mắt</small></span></a>
+          </div>
         </div>
         <ul class="feats">
           <li data-i18n="ss_f1">Quét nhãn bằng camera, nhận dạng chữ ngay trên điện thoại</li>
@@ -383,6 +413,13 @@
           <li data-i18n="ss_f5">Ảnh không được lưu; ứng dụng không cần quyền Internet</li>
         </ul>
         <p class="app-links"><a href="privacy/smart-sight/" data-i18n="policy">Chính sách quyền riêng tư</a></p>
+        <div class="shots" tabindex="0" aria-label="Smart Sight illustrations">
+          <img loading="lazy" alt="Smart Sight illustration 1" width="473" height="840" data-shot="smartsight/*/01-home.svg" src="assets/shots/smartsight/vi/01-home.svg">
+          <img loading="lazy" alt="Smart Sight illustration 2" width="473" height="840" data-shot="smartsight/*/02-scan.svg" src="assets/shots/smartsight/vi/02-scan.svg">
+          <img loading="lazy" alt="Smart Sight illustration 3" width="473" height="840" data-shot="smartsight/*/03-result.svg" src="assets/shots/smartsight/vi/03-result.svg">
+          <img loading="lazy" alt="Smart Sight illustration 4" width="473" height="840" data-shot="smartsight/*/04-themes.svg" src="assets/shots/smartsight/vi/04-themes.svg">
+          <img loading="lazy" alt="Smart Sight illustration 5" width="473" height="840" data-shot="smartsight/*/05-privacy.svg" src="assets/shots/smartsight/vi/05-privacy.svg">
+        </div>
       </article>
 
       <!-- Paperly (coming soon) -->
@@ -394,7 +431,10 @@
             <h3>Paperly <small>PDF Document Scanner</small></h3>
             <p class="desc" data-i18n="pp_d">Quét giấy tờ thành PDF gọn gàng trong vài giây: tự nhận viền, làm phẳng trang, lọc sạch, ký tên và đặt mật khẩu. Xử lý ngay trên máy.</p>
           </div>
-          <span class="badge" data-i18n="soon">Sắp ra mắt</span>
+          <div class="stores">
+            <a class="btn ghost store off" data-store="play.paperly" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19a1 1 0 0 0 1.5.86L21 12 5.5 1.64A1 1 0 0 0 4 2.5z"/></svg><span>Google Play<small data-i18n="soon">Sắp ra mắt</small></span></a>
+            <a class="btn ghost store off" data-store="ios.paperly" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9s-1.900-.9-3.200-.8c-1.600 0-3.100 1-4 2.400-1.700 3-.4 7.300 1.200 9.700.8 1.200 1.800 2.500 3 2.400 1.200 0 1.700-.8 3.200-.8s1.900.8 3.200.8 2.200-1.200 3-2.300c.9-1.300 1.300-2.700 1.300-2.700s-2.600-1-2.600-4zM14 5.600c.7-.8 1.100-2 1-3.100-1 0-2.200.7-2.900 1.500-.6.7-1.200 1.900-1 3 1.100.1 2.200-.6 2.900-1.400z"/></svg><span>App Store<small data-i18n="soon">Sắp ra mắt</small></span></a>
+          </div>
         </div>
         <ul class="feats">
           <li data-i18n="pp_f1">Tự nhận viền tài liệu và tự chụp khi bạn giữ yên máy</li>
@@ -403,7 +443,18 @@
           <li data-i18n="pp_f4">Bản Pro: OCR, quét hàng loạt, nén PDF, ký tên, đặt mật khẩu</li>
           <li data-i18n="pp_f5">Không cần tài khoản, tài liệu không rời khỏi máy, 13 ngôn ngữ</li>
         </ul>
+        <p class="app-links" data-i18n="pp_note">Bản iOS chưa có OCR, ký tên, đặt mật khẩu, chế độ thẻ và gói Pro.</p>
         <p class="app-links"><a href="privacy/paperly/" data-i18n="policy">Chính sách quyền riêng tư</a></p>
+        <div class="shots" tabindex="0" aria-label="Paperly screenshots">
+          <img loading="lazy" alt="Paperly screenshot 1" width="473" height="840" data-shot="paperly/*/01_camera.webp" src="assets/shots/paperly/vi/01_camera.webp">
+          <img loading="lazy" alt="Paperly screenshot 2" width="473" height="840" data-shot="paperly/*/02_clean.webp" src="assets/shots/paperly/vi/02_clean.webp">
+          <img loading="lazy" alt="Paperly screenshot 3" width="473" height="840" data-shot="paperly/*/03_crop.webp" src="assets/shots/paperly/vi/03_crop.webp">
+          <img loading="lazy" alt="Paperly screenshot 4" width="473" height="840" data-shot="paperly/*/04_pages.webp" src="assets/shots/paperly/vi/04_pages.webp">
+          <img loading="lazy" alt="Paperly screenshot 5" width="473" height="840" data-shot="paperly/*/05_idcard.webp" src="assets/shots/paperly/vi/05_idcard.webp">
+          <img loading="lazy" alt="Paperly screenshot 6" width="473" height="840" data-shot="paperly/*/06_sign.webp" src="assets/shots/paperly/vi/06_sign.webp">
+          <img loading="lazy" alt="Paperly screenshot 7" width="473" height="840" data-shot="paperly/*/07_export.webp" src="assets/shots/paperly/vi/07_export.webp">
+          <img loading="lazy" alt="Paperly screenshot 8" width="473" height="840" data-shot="paperly/*/08_library.webp" src="assets/shots/paperly/vi/08_library.webp">
+        </div>
       </article>
     </div>
   </section>
@@ -419,8 +470,8 @@
           <p data-i18n="about_big_p">Takaction phát triển ứng dụng di động từ ý tưởng đến phát hành: thiết kế trải nghiệm, lập trình, kiểm thử và vận hành trên cửa hàng ứng dụng. Mỗi sản phẩm hướng tới sự rõ ràng, mượt mà và tôn trọng người dùng.</p>
         </div>
         <div class="card">
-          <h3 data-i18n="c1_h">Android trước, iOS tiếp theo</h3>
-          <p data-i18n="c1_p">Các ứng dụng hiện phát hành trên Google Play. Phiên bản iOS nằm trong kế hoạch phát triển ở giai đoạn sau.</p>
+          <h3 data-i18n="c1_h">Android và iOS</h3>
+          <p data-i18n="c1_p">Takaction phát triển ứng dụng cho cả hai nền tảng, bám sát cách dùng quen thuộc trên từng loại máy.</p>
         </div>
         <div class="card">
           <h3 data-i18n="c3_h">Công nghệ</h3>
@@ -463,20 +514,38 @@
       <a href="privacy/smart-sight/">Smart Sight <span data-i18n="policy_short">Quyền riêng tư</span></a>
       <a href="privacy/paperly/">Paperly <span data-i18n="policy_short">Quyền riêng tư</span></a>
     </nav>
-    <span data-i18n="foot">Google Play là nhãn hiệu của Google LLC.</span>
+    <span data-i18n="foot">Google Play là nhãn hiệu của Google LLC. App Store là nhãn hiệu của Apple Inc.</span>
   </div>
 </footer>
 
 <script>
 (function () {
+  // Store links: paste a URL when that store approves the app; its button turns on by itself.
+  // Empty = "Coming soon". Google Play links of released apps are already in the HTML.
+  var LINKS = {
+    "ios.dev": "",
+    "ios.cubesnap": "",
+    "ios.numbergarden": "",
+    "ios.krog": "",
+    "ios.hochieunhi": "", "play.hochieunhi": "",
+    "ios.smartsight": "",  "play.smartsight": "",
+    "ios.paperly": "",     "play.paperly": ""
+  };
+  document.querySelectorAll("[data-store]").forEach(function (a) {
+    var url = LINKS[a.dataset.store];
+    if (!url) return;
+    a.href = url; a.target = "_blank"; a.rel = "noopener";
+    a.classList.remove("off"); a.removeAttribute("aria-disabled");
+  });
+
   var T = {
     vi: {
       nav_apps: "Ứng dụng", nav_about: "Về Takaction", nav_contact: "Liên hệ",
       eyebrow: "● Phát triển ứng dụng di động",
       h1: "Ứng dụng di động, <em>làm kỹ</em> từng chi tiết.",
-      lead: "Takaction thiết kế và phát triển ứng dụng di động, từ công cụ hỗ trợ thị lực cho người lớn tuổi đến ứng dụng học tập cho trẻ em. Hiện có trên Android, iOS là bước tiếp theo.",
-      cta_apps: "Xem ứng dụng", plat_now: "Đã phát hành", plat_next: "Sắp tới",
-      s1: "ứng dụng đã lên Google Play, 3 ứng dụng sắp ra mắt", s2v: "5 lĩnh vực", s2: "Puzzle · Giáo dục · Thư giãn · Hỗ trợ thị lực · Tài liệu", s3v: "Android · iOS", s3: "Android đã phát hành, iOS trong kế hoạch",
+      lead: "Takaction thiết kế và phát triển ứng dụng di động, từ công cụ hỗ trợ thị lực cho người lớn tuổi đến ứng dụng học tập cho trẻ em.",
+      cta_apps: "Xem ứng dụng",
+      s1: "ứng dụng đã lên Google Play, 3 ứng dụng sắp ra mắt", s2v: "5 lĩnh vực", s2: "Puzzle · Giáo dục · Thư giãn · Hỗ trợ thị lực · Tài liệu", s3v: "Android · iOS", s3: "Nền tảng chúng tôi phát triển",
       apps_h: "Các dự án", apps_p: "Mỗi ứng dụng giải quyết một vấn đề rõ ràng và được hoàn thiện đến nơi đến chốn.",
       get: "Tải trên Google Play",
       cube_tag: "Puzzle · AI · 3D", cube_d: "Quét khối Rubik trong vài giây và giải từng bước với hướng dẫn 3D cùng AI Coach.",
@@ -494,13 +563,13 @@
       kg_f4: "Widget lời thông thái ngay màn hình chính Android", kg_f5: "Có tiếng Việt và tiếng Anh",
       about_h: "Về Takaction", about_big_h: "Chuyên về ứng dụng di động.",
       about_big_p: "Takaction phát triển ứng dụng di động từ ý tưởng đến phát hành: thiết kế trải nghiệm, lập trình, kiểm thử và vận hành trên cửa hàng ứng dụng. Mỗi sản phẩm hướng tới sự rõ ràng, mượt mà và tôn trọng người dùng.",
-      c1_h: "Android trước, iOS tiếp theo", c1_p: "Các ứng dụng hiện phát hành trên Google Play. Phiên bản iOS nằm trong kế hoạch phát triển ở giai đoạn sau.",
+      c1_h: "Android và iOS", c1_p: "Takaction phát triển ứng dụng cho cả hai nền tảng, bám sát cách dùng quen thuộc trên từng loại máy.",
       c3_h: "Công nghệ", c3_p: "Kotlin, Kotlin Multiplatform, Jetpack Compose và React Native, chọn công cụ phù hợp với từng sản phẩm.",
       c2_h: "Minh bạch với người dùng", c2_p: "Quảng cáo, dữ liệu thu thập và quyền truy cập được nêu rõ trong chính sách quyền riêng tư của từng ứng dụng.",
       c4_h: "Tập trung vào chất lượng", c4_p: "Mỗi ứng dụng giải quyết một vấn đề cụ thể, ưu tiên sự dễ dùng và hiệu năng.",
       ct_h: "Trải nghiệm ứng dụng của Takaction", ct_p: "Các ứng dụng hiện có trên Google Play. Cần hỗ trợ hoặc có góp ý? Hãy gửi email cho chúng tôi.", ct_b: "Xem trên Google Play", ct_mail: "Liên hệ qua email",
       policy: "Chính sách quyền riêng tư", policy_short: "Quyền riêng tư", soon: "Sắp ra mắt",
-      pp_tag: "Tiện ích · Tài liệu", pp_d: "Quét giấy tờ thành PDF gọn gàng trong vài giây: tự nhận viền, làm phẳng trang, lọc sạch, ký tên và đặt mật khẩu. Xử lý ngay trên máy.",
+      pp_tag: "Tiện ích · Tài liệu", pp_note: "Bản iOS chưa có OCR, ký tên, đặt mật khẩu, chế độ thẻ và gói Pro.", pp_d: "Quét giấy tờ thành PDF gọn gàng trong vài giây: tự nhận viền, làm phẳng trang, lọc sạch, ký tên và đặt mật khẩu. Xử lý ngay trên máy.",
       pp_f1: "Tự nhận viền tài liệu và tự chụp khi bạn giữ yên máy", pp_f2: "Chỉnh phối cảnh, bộ lọc Tài liệu, Đen trắng, Xám",
       pp_f3: "PDF nhiều trang, chế độ thẻ hai mặt trên một trang A4", pp_f4: "Bản Pro: OCR, quét hàng loạt, nén PDF, ký tên, đặt mật khẩu",
       pp_f5: "Không cần tài khoản, tài liệu không rời khỏi máy, 13 ngôn ngữ",
@@ -510,15 +579,15 @@
       ss_tag: "Hỗ trợ thị lực · Người lớn tuổi", ss_d: "Quét nhãn sản phẩm để đọc to hạn dùng, hướng dẫn và chất gây dị ứng, dành cho người mắt kém.",
       ss_f1: "Quét nhãn bằng camera, nhận dạng chữ ngay trên điện thoại", ss_f2: "Đọc to hạn dùng, hướng dẫn sử dụng và thành phần",
       ss_f3: "Danh sách dị ứng cá nhân và cảnh báo rõ ràng", ss_f4: "Chữ lớn, độ tương phản cao, nút bấm to", ss_f5: "Ảnh không được lưu; ứng dụng không cần quyền Internet",
-      foot: "Google Play là nhãn hiệu của Google LLC."
+      foot: "Google Play là nhãn hiệu của Google LLC. App Store là nhãn hiệu của Apple Inc."
     },
     en: {
       nav_apps: "Apps", nav_about: "About", nav_contact: "Contact",
       eyebrow: "● Mobile app development",
       h1: "Mobile apps, <em>crafted</em> with care.",
-      lead: "Takaction designs and builds mobile apps, from vision tools for older adults to learning apps for kids. Available on Android today, with iOS next.",
-      cta_apps: "See the apps", plat_now: "Available", plat_next: "Coming next",
-      s1: "apps live on Google Play, 3 more coming soon", s2v: "5 categories", s2: "Puzzle · Education · Relaxation · Vision support · Documents", s3v: "Android · iOS", s3: "Android released, iOS planned",
+      lead: "Takaction designs and builds mobile apps, from vision tools for older adults to learning apps for kids.",
+      cta_apps: "See the apps",
+      s1: "apps live on Google Play, 3 more coming soon", s2v: "5 categories", s2: "Puzzle · Education · Relaxation · Vision support · Documents", s3v: "Android · iOS", s3: "Platforms we build for",
       apps_h: "Projects", apps_p: "Each app solves one clear problem and is finished properly.",
       get: "Get it on Google Play",
       cube_tag: "Puzzle · AI · 3D", cube_d: "Scan a Rubik's cube in seconds and solve it step by step with 3D and AI Coach.",
@@ -536,13 +605,13 @@
       kg_f4: "Wisdom widget for your Android home screen", kg_f5: "Available in English and Vietnamese",
       about_h: "About Takaction", about_big_h: "Focused on mobile apps.",
       about_big_p: "Takaction builds mobile apps from idea to release: experience design, engineering, testing and store operations. Every product aims to be clear, smooth and respectful of its users.",
-      c1_h: "Android first, iOS next", c1_p: "The apps are released on Google Play today. iOS versions are planned for a later phase.",
+      c1_h: "Android and iOS", c1_p: "Takaction builds for both platforms, following the conventions people expect on each.",
       c3_h: "Technology", c3_p: "Kotlin, Kotlin Multiplatform, Jetpack Compose and React Native, chosen to fit each product.",
       c2_h: "Transparent with users", c2_p: "Ads, data collection and permissions are spelled out in each app's privacy policy.",
       c4_h: "Quality focus", c4_p: "Each app solves a specific problem, with ease of use and performance as priorities.",
       ct_h: "Try Takaction's apps", ct_p: "The apps are available on Google Play. Need support or have feedback? Send us an email.", ct_b: "View on Google Play", ct_mail: "Email us",
       policy: "Privacy policy", policy_short: "Privacy", soon: "Coming soon",
-      pp_tag: "Utilities · Documents", pp_d: "Turn paper into clean PDFs in seconds: automatic edge detection, flattened pages, cleanup, signing and password protection. Processed on your device.",
+      pp_tag: "Utilities · Documents", pp_note: "The iOS version does not yet include OCR, signing, passwords, ID card mode or Pro.", pp_d: "Turn paper into clean PDFs in seconds: automatic edge detection, flattened pages, cleanup, signing and password protection. Processed on your device.",
       pp_f1: "Automatic edge detection and auto-capture when you hold steady", pp_f2: "Perspective correction and Document, Black & White and Gray filters",
       pp_f3: "Multi-page PDFs and an ID card mode with both sides on one A4 page", pp_f4: "Pro: OCR, batch scanning, PDF compression, signing and passwords",
       pp_f5: "No account, documents never leave your device, 13 languages",
@@ -552,7 +621,7 @@
       ss_tag: "Vision support · Older adults", ss_d: "Scan a product label and hear the expiry date, directions and allergens read aloud, made for low vision.",
       ss_f1: "Scan labels with the camera; text is recognized on the phone", ss_f2: "Reads expiry date, directions and ingredients aloud",
       ss_f3: "Personal allergy list with clear alerts", ss_f4: "Large text, high contrast, big touch targets", ss_f5: "Photos are not saved; the app has no Internet permission",
-      foot: "Google Play is a trademark of Google LLC."
+      foot: "Google Play is a trademark of Google LLC. App Store is a trademark of Apple Inc."
     }
   };
 
@@ -561,6 +630,7 @@
 
   function setLang(l) {
     root.lang = l;
+    document.querySelectorAll("[data-shot]").forEach(function (el) { el.src = "assets/shots/" + el.dataset.shot.replace("*", l); });
     document.querySelectorAll("[data-i18n]").forEach(function (el) { var v = T[l][el.dataset.i18n]; if (v) el.textContent = v; });
     document.querySelectorAll("[data-i18n-html]").forEach(function (el) { var v = T[l][el.dataset.i18nHtml]; if (v) el.innerHTML = v; });
     document.getElementById("lang").textContent = l === "vi" ? "EN" : "VI";

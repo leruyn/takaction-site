@@ -27,6 +27,32 @@ APPS = {
     "cubesnap": {
         "name": "CubeSnap: Rubik Solver 3D",
         "icon": PL % "lTiqbnicWCLmoQe8ysFGA5iKYje95dNi24FUyRQKBpumkAUPPanMRlsP-Hi38fJR5f1R8d-HChP2eJJidkR9i5g",
+        "updated": "2026-12-05",
+        # Checked against CubeSnap's iOS project on 2026-12-05: no ad, analytics or crash SDK is linked.
+        "ios": {
+            "en": {
+                "head": "CubeSnap for iPhone (iOS)",
+                "intro": "This section is the whole policy for the iPhone version, together with “Contact” at the end. The other sections on this page describe the Android version.",
+                "items": [
+                    "<b>No data collected.</b> The iOS app has no account, advertising, analytics or crash-reporting SDK and does not track you.",
+                    "<b>Camera</b> — used only to read the colors of your cube. Images are processed on your iPhone and are not stored or uploaded.",
+                    "<b>On your device.</b> Settings, progress and unlock status are stored on your iPhone.",
+                    "<b>Purchases.</b> In-app purchases are handled by Apple. We never see your payment details.",
+                    "<b>Deleting.</b> Deleting the app removes its data from your device. Copies in your own backups are not affected.",
+                ],
+            },
+            "vi": {
+                "head": "CubeSnap cho iPhone (iOS)",
+                "intro": "Mục này, cùng mục “Liên hệ” ở cuối, là toàn bộ chính sách cho bản iPhone. Các mục còn lại trên trang nói về bản Android.",
+                "items": [
+                    "<b>Không thu thập dữ liệu.</b> Bản iOS không có tài khoản, không có SDK quảng cáo, phân tích hay báo cáo sự cố và không theo dõi bạn.",
+                    "<b>Camera</b> — chỉ dùng để đọc màu khối Rubik. Ảnh được xử lý ngay trên iPhone, không lưu và không tải lên.",
+                    "<b>Trên thiết bị.</b> Cài đặt, tiến độ và trạng thái mở khóa được lưu trên iPhone của bạn.",
+                    "<b>Giao dịch mua.</b> Mua trong ứng dụng do Apple xử lý. Chúng tôi không thấy thông tin thanh toán.",
+                    "<b>Xóa.</b> Xóa ứng dụng sẽ gỡ dữ liệu của nó khỏi máy. Bản nằm trong sao lưu của bạn không bị ảnh hưởng.",
+                ],
+            },
+        },
         "en": {
             "collect": [
                 "<b>Camera images.</b> Used only while you scan your cube. Colors are read on your device; we do not upload or store the images.",
@@ -232,6 +258,34 @@ APPS = {
     "paperly": {
         "name": "Paperly: PDF Document Scanner",
         "icon": "../../assets/paperly.png",
+        "updated": "2026-12-05",
+        # Checked against Paperly's iOS source on 2026-12-05: no ad, analytics or crash SDK is linked.
+        "ios": {
+            "en": {
+                "head": "Paperly for iPhone (iOS)",
+                "intro": "This section is the whole policy for the iPhone version, together with “Contact” at the end. The other sections on this page describe the Android version.",
+                "items": [
+                    "<b>No data collected.</b> The iOS app has no account, advertising, analytics or crash-reporting SDK and does not track you.",
+                    "<b>Your documents stay on your iPhone.</b> Scanned pages and the PDFs you create are processed and stored on the device. The app does not upload them.",
+                    "<b>Camera</b> — used only to scan documents.",
+                    "<b>Backups.</b> Your documents may be included in your own iCloud or computer backups, according to your iOS settings.",
+                    "<b>Sharing.</b> When you share a PDF, it goes to the app or service you choose; this policy does not cover it.",
+                    "<b>Deleting.</b> Deleting a document in the app, or deleting the app, removes it from your device. Copies in your backups or ones you shared are not affected.",
+                ],
+            },
+            "vi": {
+                "head": "Paperly cho iPhone (iOS)",
+                "intro": "Mục này, cùng mục “Liên hệ” ở cuối, là toàn bộ chính sách cho bản iPhone. Các mục còn lại trên trang nói về bản Android.",
+                "items": [
+                    "<b>Không thu thập dữ liệu.</b> Bản iOS không có tài khoản, không có SDK quảng cáo, phân tích hay báo cáo sự cố và không theo dõi bạn.",
+                    "<b>Tài liệu của bạn ở lại trên iPhone.</b> Các trang đã quét và file PDF được xử lý, lưu ngay trên máy. Ứng dụng không tải chúng lên đâu.",
+                    "<b>Camera</b> — chỉ dùng để quét tài liệu.",
+                    "<b>Sao lưu.</b> Tài liệu có thể nằm trong bản sao lưu iCloud hoặc máy tính của chính bạn, tùy cài đặt iOS.",
+                    "<b>Chia sẻ.</b> Khi bạn chia sẻ PDF, file đi tới ứng dụng hoặc dịch vụ bạn chọn; chính sách này không bao gồm nơi đó.",
+                    "<b>Xóa.</b> Xóa tài liệu trong ứng dụng hoặc xóa ứng dụng sẽ gỡ nó khỏi máy. Bản đã nằm trong sao lưu hoặc đã chia sẻ không bị ảnh hưởng.",
+                ],
+            },
+        },
         "en": {
             "collect": [
                 "<b>Your documents stay on your device.</b> Photos you take or import, scanned pages, the PDFs you create, text recognised by OCR and signatures you draw are processed and stored on your device. We have no account system and we do not upload your documents to our servers or to any cloud.",
@@ -359,6 +413,9 @@ def block(app, lang):
     d, u = app[lang], UI[lang]
     o = [f'<div lang="{lang}">']
     o.append(f'<h2>{u["h_summary"]}</h2><p>{e(u["summary"].format(dev=DEVELOPER, app=app["name"]))}</p>')
+    if "ios" in app:
+        ios = app["ios"][lang]
+        o.append(f'<h2>{e(ios["head"])}</h2><p>{e(ios["intro"])}</p>{ul(ios["items"])}')
     o.append(f'<h2>{u["h_collect"]}</h2>{ul(d["collect"])}')
     o.append(f'<h2>{u["h_local"]}</h2>{ul(d["local"])}')
     o.append(f'<h2>{u["h_perms"]}</h2>{ul(d["perms"])}')
@@ -399,7 +456,7 @@ def page(slug, app):
     {icon}
     <div>
       <h1><span lang="en">{UI["en"]["title"]}</span><span lang="vi">{UI["vi"]["title"]}</span></h1>
-      <div class="meta">{e(app["name"])} · <span lang="en">{UI["en"]["updated"]}</span><span lang="vi">{UI["vi"]["updated"]}</span>: {LAST_UPDATED}</div>
+      <div class="meta">{e(app["name"])} · <span lang="en">{UI["en"]["updated"]}</span><span lang="vi">{UI["vi"]["updated"]}</span>: {app.get("updated", LAST_UPDATED)}</div>
     </div>
   </div>
 {block(app, "en")}
