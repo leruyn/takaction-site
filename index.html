@@ -197,6 +197,7 @@
   .contact p { opacity: .92; max-width: 46ch; margin: 0 auto 24px; }
   .contact .btn { background: #fff; color: #1b1613; }
   .contact .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .contact .btn.store.off { opacity: .75; }
   .contact .btn.outline { background: transparent; color: #fff; border-color: rgba(255,255,255,.7); }
 
   footer { padding: 36px 0 48px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); margin-top: 56px; }
@@ -493,9 +494,10 @@
     <div class="wrap">
       <div class="contact reveal">
         <h2 data-i18n="ct_h">Trải nghiệm ứng dụng của Takaction</h2>
-        <p data-i18n="ct_p">Các ứng dụng hiện có trên Google Play. Cần hỗ trợ hoặc có góp ý? Hãy gửi email cho chúng tôi.</p>
+        <p data-i18n="ct_p">Cần hỗ trợ hoặc có góp ý? Hãy gửi email cho chúng tôi.</p>
         <div class="actions">
           <a class="btn" href="https://play.google.com/store/apps/dev?id=4733093585231168003" target="_blank" rel="noopener" data-i18n="ct_b">Xem trên Google Play</a>
+          <a class="btn store off" data-store="ios.dev" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9s-1.900-.9-3.200-.8c-1.600 0-3.100 1-4 2.400-1.700 3-.4 7.300 1.200 9.700.8 1.200 1.800 2.500 3 2.400 1.200 0 1.700-.8 3.200-.8s1.900.8 3.200.8 2.200-1.200 3-2.300c.9-1.300 1.300-2.700 1.300-2.700s-2.600-1-2.600-4zM14 5.600c.7-.8 1.100-2 1-3.100-1 0-2.200.7-2.900 1.500-.6.7-1.200 1.900-1 3 1.100.1 2.200-.6 2.900-1.400z"/></svg><span>App Store<small data-i18n="soon">Sắp ra mắt</small></span></a>
           <a class="btn outline" href="mailto:takcationsupport@gmail.com" data-i18n="ct_mail">Liên hệ qua email</a>
         </div>
       </div>
@@ -567,7 +569,7 @@
       c3_h: "Công nghệ", c3_p: "Kotlin, Kotlin Multiplatform, Jetpack Compose và React Native, chọn công cụ phù hợp với từng sản phẩm.",
       c2_h: "Minh bạch với người dùng", c2_p: "Quảng cáo, dữ liệu thu thập và quyền truy cập được nêu rõ trong chính sách quyền riêng tư của từng ứng dụng.",
       c4_h: "Tập trung vào chất lượng", c4_p: "Mỗi ứng dụng giải quyết một vấn đề cụ thể, ưu tiên sự dễ dùng và hiệu năng.",
-      ct_h: "Trải nghiệm ứng dụng của Takaction", ct_p: "Các ứng dụng hiện có trên Google Play. Cần hỗ trợ hoặc có góp ý? Hãy gửi email cho chúng tôi.", ct_b: "Xem trên Google Play", ct_mail: "Liên hệ qua email",
+      ct_h: "Trải nghiệm ứng dụng của Takaction", ct_p: "Cần hỗ trợ hoặc có góp ý? Hãy gửi email cho chúng tôi.", ct_b: "Xem trên Google Play", ct_mail: "Liên hệ qua email",
       policy: "Chính sách quyền riêng tư", policy_short: "Quyền riêng tư", soon: "Sắp ra mắt",
       pp_tag: "Tiện ích · Tài liệu", pp_note: "Bản iOS chưa có OCR, ký tên, đặt mật khẩu, chế độ thẻ và gói Pro.", pp_d: "Quét giấy tờ thành PDF gọn gàng trong vài giây: tự nhận viền, làm phẳng trang, lọc sạch, ký tên và đặt mật khẩu. Xử lý ngay trên máy.",
       pp_f1: "Tự nhận viền tài liệu và tự chụp khi bạn giữ yên máy", pp_f2: "Chỉnh phối cảnh, bộ lọc Tài liệu, Đen trắng, Xám",
@@ -609,7 +611,7 @@
       c3_h: "Technology", c3_p: "Kotlin, Kotlin Multiplatform, Jetpack Compose and React Native, chosen to fit each product.",
       c2_h: "Transparent with users", c2_p: "Ads, data collection and permissions are spelled out in each app's privacy policy.",
       c4_h: "Quality focus", c4_p: "Each app solves a specific problem, with ease of use and performance as priorities.",
-      ct_h: "Try Takaction's apps", ct_p: "The apps are available on Google Play. Need support or have feedback? Send us an email.", ct_b: "View on Google Play", ct_mail: "Email us",
+      ct_h: "Try Takaction's apps", ct_p: "Need support or have feedback? Send us an email.", ct_b: "View on Google Play", ct_mail: "Email us",
       policy: "Privacy policy", policy_short: "Privacy", soon: "Coming soon",
       pp_tag: "Utilities · Documents", pp_note: "The iOS version does not yet include OCR, signing, passwords, ID card mode or Pro.", pp_d: "Turn paper into clean PDFs in seconds: automatic edge detection, flattened pages, cleanup, signing and password protection. Processed on your device.",
       pp_f1: "Automatic edge detection and auto-capture when you hold steady", pp_f2: "Perspective correction and Document, Black & White and Gray filters",
