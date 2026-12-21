@@ -1,0 +1,9 @@
+.head img,.head .noicon{width:96px;height:96px;border-radius:22px}
+.lead{font-size:1.1rem;color:var(--muted);margin-top:18px}
+.btn{display:inline-block;margin:8px 10px 8px 0;padding:12px 20px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
+.soon{display:inline-block;margin:8px 0;color:var(--muted);font-weight:600}
+.shots{display:flex;gap:14px;overflow-x:auto;padding-bottom:12px}
+.shots img{height:420px;width:auto;flex:none;border-radius:16px;border:1px solid var(--line)}
+.shots.wide img{height:240px}
+.bar .chip{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+@media (max-width:720px){.shots img{height:320px}.shots.wide img{height:170px}}

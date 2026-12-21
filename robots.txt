@@ -2,5 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /tools/
 
-# TODO after the domain is known, add:
-# Sitemap: https://YOUR-DOMAIN/sitemap.xml
+Sitemap: https://takaction.netlify.app/sitemap.xml

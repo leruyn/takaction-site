@@ -265,7 +265,9 @@ APPS = {
                 "head": "Paperly for iPhone (iOS)",
                 "intro": "This section is the whole policy for the iPhone version, together with “Contact” at the end. The other sections on this page describe the Android version.",
                 "items": [
-                    "<b>No data collected.</b> The iOS app has no account, advertising, analytics or crash-reporting SDK and does not track you.",
+                    "<b>Ads (free version).</b> Ads are served by Google AdMob. Google may collect device identifiers, approximate location (from your IP address), ad interactions and diagnostics. Your advertising identifier is used to track you only if you allow it in Apple’s tracking prompt. Where required, a consent form appears first. Paperly Pro removes ads.",
+                    "<b>Purchases.</b> Handled by Apple. We never see your payment details.",
+                    "<b>No account.</b> We do not ask for your name, email or phone number.",
                     "<b>Your documents stay on your iPhone.</b> Scanned pages and the PDFs you create are processed and stored on the device. The app does not upload them.",
                     "<b>Camera</b> — used only to scan documents.",
                     "<b>Backups.</b> Your documents may be included in your own iCloud or computer backups, according to your iOS settings.",
@@ -277,7 +279,9 @@ APPS = {
                 "head": "Paperly cho iPhone (iOS)",
                 "intro": "Mục này, cùng mục “Liên hệ” ở cuối, là toàn bộ chính sách cho bản iPhone. Các mục còn lại trên trang nói về bản Android.",
                 "items": [
-                    "<b>Không thu thập dữ liệu.</b> Bản iOS không có tài khoản, không có SDK quảng cáo, phân tích hay báo cáo sự cố và không theo dõi bạn.",
+                    "<b>Quảng cáo (bản miễn phí).</b> Quảng cáo do Google AdMob phân phát. Google có thể thu thập mã định danh thiết bị, vị trí gần đúng (từ địa chỉ IP), tương tác với quảng cáo và dữ liệu chẩn đoán. Mã quảng cáo chỉ được dùng để theo dõi khi bạn cho phép ở hộp thoại của Apple. Nơi nào bắt buộc, biểu mẫu đồng ý hiện trước. Paperly Pro gỡ quảng cáo.",
+                    "<b>Giao dịch mua.</b> Do Apple xử lý. Chúng tôi không thấy thông tin thanh toán.",
+                    "<b>Không có tài khoản.</b> Chúng tôi không hỏi tên, email hay số điện thoại.",
                     "<b>Tài liệu của bạn ở lại trên iPhone.</b> Các trang đã quét và file PDF được xử lý, lưu ngay trên máy. Ứng dụng không tải chúng lên đâu.",
                     "<b>Camera</b> — chỉ dùng để quét tài liệu.",
                     "<b>Sao lưu.</b> Tài liệu có thể nằm trong bản sao lưu iCloud hoặc máy tính của chính bạn, tùy cài đặt iOS.",
@@ -443,6 +447,7 @@ def page(slug, app):
 <title>{e(app["name"])} — Privacy Policy</title>
 <meta name="description" content="Privacy policy for {e(app["name"])} by {DEVELOPER}.">
 <meta name="robots" content="index,follow">
+<link rel="canonical" href="https://takaction.netlify.app/privacy/{slug}/">
 <link rel="icon" type="image/png" href="../../assets/logo-64.png">
 <link rel="stylesheet" href="../policy.css">
 </head>
@@ -461,6 +466,7 @@ def page(slug, app):
   </div>
 {block(app, "en")}
 {block(app, "vi")}
+<p><a href="../../en/apps/{slug}/" lang="en">About {e(app["name"])}</a><a href="../../apps/{slug}/" lang="vi">Giới thiệu {e(app["name"])}</a></p>
 </main>
 <footer><div class="wrap">© <span id="yr"></span> {DEVELOPER} · <a href="{PLAY_DEV}" rel="noopener">Google Play</a></div></footer>
 <script>
