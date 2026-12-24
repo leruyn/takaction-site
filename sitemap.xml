@@ -76,6 +76,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takaction.netlify.app/en/apps/smart-sight/"/>
   </url>
   <url>
+    <loc>https://takaction.netlify.app/apps/melt-up/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://takaction.netlify.app/apps/melt-up/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://takaction.netlify.app/en/apps/melt-up/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://takaction.netlify.app/en/apps/melt-up/"/>
+  </url>
+  <url>
+    <loc>https://takaction.netlify.app/en/apps/melt-up/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://takaction.netlify.app/apps/melt-up/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://takaction.netlify.app/en/apps/melt-up/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://takaction.netlify.app/en/apps/melt-up/"/>
+  </url>
+  <url>
     <loc>https://takaction.netlify.app/privacy/cubesnap/</loc>
   </url>
   <url>
@@ -92,5 +104,8 @@
   </url>
   <url>
     <loc>https://takaction.netlify.app/privacy/smart-sight/</loc>
+  </url>
+  <url>
+    <loc>https://takaction.netlify.app/privacy/melt-up/</loc>
   </url>
 </urlset>

@@ -29,6 +29,8 @@ APPS = {
                 {"vi": "Quét tài liệu thành PDF", "en": "Scan documents to PDF"}),
     "smartsight": ("smart-sight", "ss", "UtilitiesApplication",
                    {"vi": "Đọc to nhãn sản phẩm cho người mắt kém", "en": "Reads product labels aloud"}),
+    "meltup": ("melt-up", "mu", "GameApplication",
+               {"vi": "Game búng viên đá leo cao", "en": "Flick and jump platform game"}),
 }
 NAMES = {
     "hochieunhi": {"vi": "Hộ Chiếu Nhí", "en": "Little Passport"},
@@ -141,7 +143,7 @@ def page(app_id, lang, cards, text):
                  else '<div class="noicon" aria-hidden="true">👁</div>')
     store = (f'<a class="btn" href="{e(c["play"])}" rel="noopener">{e(t["get"])}</a>' if c["play"]
              else f'<span class="soon">Google Play · {e(t["soon"])}</span>')
-    kind = u["shots"] if c["play"] else u["art"]
+    kind = u["art"] if app_id == "smartsight" else u["shots"]
     images = "\n".join(
         f'<img src="{e(s)}" alt="{e(name)} — {e(kind.lower())} {i}" loading="lazy"'
         + (f' width="{size[0]}" height="{size[1]}"' if size else "") + ">"

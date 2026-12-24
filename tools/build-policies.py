@@ -345,6 +345,15 @@ APPS = {
             ],
         },
     },
+    # ------------------------------------------------------------------ Melt Up!
+    # Checked against the game's source and Android build on 2026-12-24.
+    "melt-up": {
+        "name": "Melt Up! – Ice Cube Climber",
+        "icon": "../../assets/melt-up.png",
+        "updated": "2026-12-24",
+        "en": {'collect': ['<b>No data collected.</b> Melt Up! does not collect, transmit or share personal data. It has no accounts, ads or analytics.'], 'local': ['Records, flick and fall counts and settings (sound, vibration, language).'], 'perms': ['<b>Vibration</b> — the only device feature the game uses. On Android it is the only declared permission (VIBRATE). The game does not request Internet access.'], 'services': ['Melt Up! has no ads and no in-app purchases.'], 'children': 'Melt Up! is a general-audience game and is not directed specifically to children under 13.', 'sec': 'The game’s data never leaves your device through us. No method of electronic storage is perfectly secure.', 'extra': [('Device backups', 'If you turn on device backup (Google or iCloud), the system may keep a copy of the game’s data in your backup. We do not receive that copy.')]},
+        "vi": {'collect': ['<b>Không thu thập dữ liệu.</b> Melt Up! không thu thập, không gửi đi và không chia sẻ dữ liệu cá nhân. Không có tài khoản, quảng cáo hay công cụ phân tích.'], 'local': ['Kỷ lục, số cú búng, số lần rớt và cài đặt (âm thanh, rung, ngôn ngữ).'], 'perms': ['<b>Rung</b> — chức năng duy nhất của thiết bị mà game dùng. Trên Android đây là quyền duy nhất được khai báo (VIBRATE). Game không xin quyền Internet.'], 'services': ['Melt Up! không có quảng cáo và không có giao dịch mua trong ứng dụng.'], 'children': 'Melt Up! là game cho mọi đối tượng và không nhắm riêng tới trẻ em dưới 13 tuổi.', 'sec': 'Chúng tôi không đưa dữ liệu của game ra khỏi thiết bị của bạn. Không phương thức lưu trữ điện tử nào an toàn tuyệt đối.', 'extra': [('Sao lưu của thiết bị', 'Nếu bạn bật sao lưu của thiết bị (Google hoặc iCloud), hệ điều hành có thể giữ một bản dữ liệu game trong bản sao lưu của bạn. Chúng tôi không nhận bản sao đó.')]},
+    },
 }
 
 UI = {
@@ -429,7 +438,7 @@ def block(app, lang):
         o.append(f"<h2>{e(head)}</h2><p>{e(text)}</p>")
     o.append(f'<h2>{u["h_share"]}</h2><p>{e(u["share"])}</p>')
     o.append(f'<h2>{u["h_keep"]}</h2><p>{e(u["keep"])}</p>')
-    o.append(f'<h2>{u["h_sec"]}</h2><p>{e(u["sec"])}</p>')
+    o.append(f'<h2>{u["h_sec"]}</h2><p>{e(d.get("sec", u["sec"]))}</p>')
     o.append(f'<h2>{u["h_change"]}</h2><p>{e(u["change"])}</p>')
     o.append(f'<h2>{u["h_contact"]}</h2><p>{u["contact"]}<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></p>')
     o.append("</div>")
