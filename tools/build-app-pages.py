@@ -41,10 +41,10 @@ NAMES = {
 }
 UI = {
     "vi": {"home": "Trang chủ", "all": "Tất cả sản phẩm", "switch": "English", "feats": "Tính năng",
-           "shots": "Hình ảnh", "art": "Hình minh họa", "other": "Sản phẩm khác", "soon": "Sắp ra mắt",
+           "shots": "Hình ảnh", "art": "Hình minh họa", "other": "Sản phẩm khác", "soon": "Sắp ra mắt", "web": "Chơi trên web", "video": "video giới thiệu",
            "prev": "Ảnh trước", "next": "Ảnh sau"},
     "en": {"home": "Home", "all": "All products", "switch": "Tiếng Việt", "feats": "Features",
-           "shots": "Screenshots", "art": "Illustrations", "other": "More from Takaction", "soon": "Coming soon",
+           "shots": "Screenshots", "art": "Illustrations", "other": "More from Takaction", "soon": "Coming soon", "web": "Play in browser", "video": "intro video",
            "prev": "Previous screenshot", "next": "Next screenshot"},
 }
 # Scene colours, the same as on the home page.
@@ -88,6 +88,8 @@ h1{font-size:clamp(2.1rem,5vw,3.6rem);margin-top:22px}
 .lead-shot{justify-self:center}
 .lead-shot img{border-radius:18px;box-shadow:0 40px 70px -35px rgba(0,0,0,.75);height:auto;width:auto;max-height:560px}
 .lead-shot.wide img{max-height:none;width:100%}
+@media (min-width:761px){.intro:has(video){grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
+.lead-shot video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;background:#000;box-shadow:0 40px 70px -35px rgba(0,0,0,.75)}
 h2{font-size:clamp(1.4rem,2.6vw,2rem)}
 section{padding-top:72px}
 .feats{list-style:none;padding:0;margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;border-top:1px solid var(--ink);counter-reset:f}
@@ -130,7 +132,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .story .copy>*{animation:slide .8s cubic-bezier(.2,.7,.2,1) backwards}
 .story .copy>.icon{animation:spin 1.1s cubic-bezier(.2,.7,.2,1) backwards}
 .story .copy>:nth-child(2){animation-delay:.08s}.story .copy>:nth-child(3){animation-delay:.14s}.story .copy>:nth-child(4){animation-delay:.2s}.story .copy>:nth-child(5){animation-delay:.26s}
-.story .lead-shot img{animation:depth 1.2s cubic-bezier(.2,.7,.2,1) .15s backwards}
+.story .lead-shot img,.story .lead-shot video{animation:depth 1.2s cubic-bezier(.2,.7,.2,1) .15s backwards}
 @keyframes slide{from{opacity:0;transform:translateX(-70px);filter:blur(12px)}}
 @keyframes spin{from{opacity:0;transform:perspective(600px) rotateY(-360deg) scale(2.4)}}
 @keyframes depth{from{opacity:0;transform:perspective(1500px) translate3d(0,40vh,-500px) rotateX(55deg)}}
@@ -256,6 +258,21 @@ __PROPS__
   document.addEventListener("DOMContentLoaded", function () {
     var rail = document.querySelector(".rail"), btns = document.querySelectorAll("[data-step]");
     motion();
+    var video = document.querySelector(".lead-shot video");
+    if (video && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var auto = function () {
+        // Stop once the next section covers the hero.
+        if (scrollY > video.closest(".hero").offsetHeight * .7) video.pause();
+        else if (video.paused && !video.dataset.stopped) video.play().catch(function () {});
+      };
+      // A visitor who pauses it keeps it paused.
+      video.addEventListener("pause", function () {
+        if (scrollY <= video.closest(".hero").offsetHeight * .7) video.dataset.stopped = "1";
+      });
+      video.addEventListener("play", function () { delete video.dataset.stopped; });
+      addEventListener("scroll", auto, { passive: true });
+      auto();
+    }
     if (!rail) return;
     var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     function update() {
@@ -308,10 +325,14 @@ def card(source, app_id):
     }
 
 
+# Intro videos shown in place of the hero screenshot, one file per language.
+VIDEOS = {"inkclash": "/assets/video/ink-clash-{lang}"}
+
+
 def store_links(source):
     """Return {key: url} from the LINKS object in index.html; empty values are left out."""
     table = source[source.index("var LINKS = {"):source.index("};", source.index("var LINKS = {"))]
-    return {k: v for k, v in re.findall(r'"((?:ios|play)\.\w+)": "([^"]*)"', table) if v}
+    return {k: v for k, v in re.findall(r'"((?:ios|play|web)\.\w+)": "([^"]*)"', table) if v}
 
 
 def shared_effects(source):
@@ -394,6 +415,9 @@ def page(app_id, lang, cards, text, links, script):
     buttons = "".join(f'<a class="btn" href="{e(href)}" target="_blank" rel="noopener">{label}</a>'
                       for href, label in ((play, "Google Play"), (ios, "App Store")) if href)
     buttons = buttons or f'<span class="btn off">{u["soon"]}</span>'
+    web = links.get("web." + app_id)  # playable in the browser, not a store release
+    if web:
+        buttons = f'<a class="btn" href="{e(web)}" target="_blank" rel="noopener">{u["web"]}</a>' + buttons
 
     kind = u["art"] if app_id == "smartsight" else u["shots"]
 
@@ -407,6 +431,14 @@ def page(app_id, lang, cards, text, links, script):
     wide = [img(n, s, z) for n, (s, z) in enumerate(shots, 1) if is_wide(z)]
     first_src, first_size = shots[0]
     hero_shot = img(1, first_src, first_size, lazy=False)
+
+    video = VIDEOS.get(app_id, "").replace("{lang}", lang)
+    if video:  # muted, so it may start by itself; the controls let the visitor turn sound on
+        hero_media = (f'<video controls muted loop playsinline preload="metadata" controlslist="nodownload" '
+                      f'width="1280" height="720" poster="{video}.jpg" aria-label="{e(name)} — {u["video"]}">'
+                      f'<source src="{video}.mp4" type="video/mp4"></video>')
+    else:
+        hero_media = hero_shot
 
     gallery = ""
     if tall:
@@ -468,7 +500,7 @@ def page(app_id, lang, cards, text, links, script):
     <p class="lead">{e(desc)}</p>
     <div class="stores">{buttons}</div>
   </div>
-  <div class="lead-shot gallery shots{" wide" if is_wide(first_size) else ""}">{hero_shot}</div>
+  <div class="lead-shot gallery shots{" wide" if video or is_wide(first_size) else ""}">{hero_media}</div>
 </div>
 </div>
 <main class="wrap" style="--c1:{c1};--c2:{c2}">

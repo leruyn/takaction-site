@@ -250,6 +250,21 @@
   document.addEventListener("DOMContentLoaded", function () {
     var rail = document.querySelector(".rail"), btns = document.querySelectorAll("[data-step]");
     motion();
+    var video = document.querySelector(".lead-shot video");
+    if (video && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var auto = function () {
+        // Stop once the next section covers the hero.
+        if (scrollY > video.closest(".hero").offsetHeight * .7) video.pause();
+        else if (video.paused && !video.dataset.stopped) video.play().catch(function () {});
+      };
+      // A visitor who pauses it keeps it paused.
+      video.addEventListener("pause", function () {
+        if (scrollY <= video.closest(".hero").offsetHeight * .7) video.dataset.stopped = "1";
+      });
+      video.addEventListener("play", function () { delete video.dataset.stopped; });
+      addEventListener("scroll", auto, { passive: true });
+      auto();
+    }
     if (!rail) return;
     var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     function update() {
