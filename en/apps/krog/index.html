@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Krog: Caveman Stress Relief — Relaxing stress relief app | Takaction</title>
-<meta name="description" content="Smash stones, draw on cave walls, read caveman wisdom. Melt stress away.">
+<meta name="description" content="Unwind by smashing stones, drawing on cave walls and reading sayings from Krog the caveman.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://takaction.netlify.app/en/apps/krog/">
 <link rel="alternate" hreflang="vi" href="https://takaction.netlify.app/apps/krog/">
@@ -13,12 +13,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Takaction">
 <meta property="og:title" content="Krog: Caveman Stress Relief — Relaxing stress relief app | Takaction">
-<meta property="og:description" content="Smash stones, draw on cave walls, read caveman wisdom. Melt stress away.">
+<meta property="og:description" content="Unwind by smashing stones, drawing on cave walls and reading sayings from Krog the caveman.">
 <meta property="og:url" content="https://takaction.netlify.app/en/apps/krog/">
 <meta property="og:image" content="https://play-lh.googleusercontent.com/vMjdjoHlemN3kQSCp13_SDLQ7jFMx2CPdaeStYVXHySU-NFSlIuxtX2i_4VjFrzdVbjKvTjVy-yrIxrZKBv9=s256">
 <meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b0603">
 <link rel="icon" type="image/png" href="/assets/logo-64.png">
-<link rel="stylesheet" href="/privacy/policy.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/apps/apps.css">
 <script type="application/ld+json">
 [
@@ -44,7 +46,7 @@
   "@context": "https://schema.org",
   "@type": "MobileApplication",
   "name": "Krog: Caveman Stress Relief",
-  "description": "Smash stones, draw on cave walls, read caveman wisdom. Melt stress away.",
+  "description": "Unwind by smashing stones, drawing on cave walls and reading sayings from Krog the caveman.",
   "url": "https://takaction.netlify.app/en/apps/krog/",
   "inLanguage": "en",
   "applicationCategory": "EntertainmentApplication",
@@ -64,35 +66,239 @@
  }
 ]
 </script>
+<script>
+(function () {
+  try { var t = localStorage.getItem("tk-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
+  var ease = function (v) { return 1 - Math.pow(1 - v, 3); };
+  var make = function (tag, cls) { var n = document.createElement(tag); n.className = cls; return n; };
+  var root = document.documentElement;
+  function motion() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || innerHeight < 600) return;
+  var span = function (v, a, b) { return clamp((v - a) / (b - a)); };
+  var props = {
+    cubesnap: function (fx) {
+      var cube = make("div", "cube"), colors = ["#e8453c", "#ff8a1f", "#ffd21f", "#2fbf5b", "#2f7bff", "#f4f4f4"];
+      ["rotateY(0deg)", "rotateY(90deg)", "rotateY(180deg)", "rotateY(-90deg)", "rotateX(90deg)", "rotateX(-90deg)"].forEach(function (turn, f) {
+        var face = document.createElement("i");
+        face.style.transform = turn + " translateZ(calc(var(--s) / 2))";
+        for (var n = 0; n < 9; n++) { var c = document.createElement("b"); c.style.background = colors[(f + [0, 2, 0, 4, 0, 1, 3, 0, 5][n]) % 6]; face.appendChild(c); }
+        cube.appendChild(face);
+      });
+      fx.appendChild(cube);
+      return function (p, w, h) {
+        cube.style.transform = "translate3d(" + (w * (.34 + .06 * p)) + "px," + (h * (.95 - .86 * ease(p))) + "px,0) rotateX(" + (-25 + p * 540) + "deg) rotateY(" + (30 + p * 720) + "deg)";
+      };
+    },
+    paperly: function (fx, el) {
+      var line = make("div", "scan");
+      el.querySelector(".gallery").appendChild(line); line.style.position = "absolute";
+      return function (p) {
+        var img = el.querySelector(".shots img"), t = span(p, .5, .95);
+        line.style.width = img.offsetWidth + "px";
+        line.style.transform = "translate(" + img.offsetLeft + "px," + (img.offsetTop + t * img.offsetHeight) + "px)";
+        line.style.opacity = t > 0 && t < 1 ? 1 : 0;
+      };
+    },
+    hochieunhi: function (fx) {
+      var svg = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 3l20 9-20 9 4-9z"/></svg>';
+      var plane = make("div", "plane"); plane.innerHTML = svg;
+      var dots = [];
+      for (var i = 0; i < 26; i++) { var d = make("div", "ember"); d.style.background = "#fff"; d.style.boxShadow = "none"; fx.appendChild(d); dots.push(d); }
+      fx.appendChild(plane);
+      return function (p, w, h) {
+        // On a phone the text fills the top, so the flight goes through the gap above the screenshots.
+        var base = w > 520 ? .17 : .4, lift = w > 520 ? .11 : .035;
+        var at = function (t) { return [w * (-.08 + 1.16 * t), h * (base - lift * Math.sin(t * Math.PI * 2.2))]; };
+        var t = span(p, .05, 1), a = at(t), b = at(t + .01);
+        plane.style.transform = "translate(" + (a[0] - 32) + "px," + (a[1] - 32) + "px) rotate(" + Math.atan2(b[1] - a[1], b[0] - a[0]) + "rad)";
+        dots.forEach(function (d, i) {
+          var u = i / dots.length, q = at(u);
+          d.style.transform = "translate(" + q[0] + "px," + q[1] + "px)"; d.style.opacity = u < t - .03 ? .6 : 0;
+        });
+      };
+    },
+    numbergarden: function (fx) {
+      var list = ["1", "+", "2", "=", "3", "5", "−", "4", "7", "9"].map(function (c, i) {
+        var n = make("div", "num"); n.textContent = c; n.style.fontSize = (34 + (i % 4) * 26) + "px"; fx.appendChild(n); return n;
+      });
+      return function (p, w, h) {
+        list.forEach(function (n, i) {
+          var x = w * ((i * .618) % 1), y = h * (1.15 - ((i * .37) % 1) * .5 - p * (.6 + (i % 4) * .28));
+          n.style.transform = "translate(" + x + "px," + y + "px) rotate(" + ((i % 2 ? 1 : -1) * p * 140) + "deg)";
+        });
+      };
+    },
+    krog: function (fx) {
+      var list = [];
+      for (var i = 0; i < 40; i++) { var e = make("div", "ember"); fx.appendChild(e); list.push(e); }
+      return function (p, w, h) {
+        list.forEach(function (e, i) {
+          var u = (i * .618) % 1, rise = (p * (1.1 + (i % 5) * .25) + u) % 1;
+          e.style.transform = "translate(" + (w * ((i * .377) % 1) + Math.sin(rise * 9 + i) * 24) + "px," + (h * (1.05 - rise * 1.1)) + "px) scale(" + (1.5 - rise) + ")";
+          e.style.opacity = 1 - rise;
+        });
+      };
+    }
+  };
+    // Scenes for the products the home page only shows as cards.
+    var extra = {
+      inkclash: function (fx) {
+        var list = [];
+        for (var i = 0; i < 9; i++) { var n = make("div", "slash"); fx.appendChild(n); list.push(n); }
+        return function (p, w, h) {
+          list.forEach(function (n, i) {
+            var u = (i * .618 + p * (.8 + (i % 3) * .5)) % 1;
+            n.style.transform = "translate(" + (w * (u * 1.5 - .35)) + "px," + (h * ((i * .29) % 1)) + "px) rotate(-18deg) scaleX(" + (.4 + (i % 4) * .3) + ")";
+          });
+        };
+      },
+      meltup: function (fx) {
+        var list = [];
+        for (var i = 0; i < 28; i++) { var n = make("div", "drop"); fx.appendChild(n); list.push(n); }
+        return function (p, w, h) {
+          list.forEach(function (n, i) {
+            var fall = (p * (1 + (i % 5) * .3) + (i * .618) % 1) % 1;
+            n.style.transform = "translate(" + (w * ((i * .377) % 1)) + "px," + (h * fall) + "px) rotate(45deg)";
+            n.style.opacity = .8 - fall * .6;
+          });
+        };
+      },
+      smartsight: function (fx) {
+        var list = [];
+        for (var i = 0; i < 5; i++) { var n = make("div", "ring"); fx.appendChild(n); list.push(n); }
+        return function (p, w, h) {
+          list.forEach(function (n, i) {
+            var u = (p * 1.6 + i / list.length) % 1;
+            n.style.transform = "translate(" + (w * (w > 760 ? .72 : .5) - 100) + "px," + (h * (w > 760 ? .5 : .75) - 100) + "px) scale(" + (.5 + u * 4) + ")";
+            n.style.opacity = .5 * (1 - u);
+          });
+        };
+      }
+    };
+
+    root.classList.add("story");
+    var hero = document.querySelector(".hero"), fx = hero.querySelector(".fx"), mark = hero.querySelector(".mark");
+    var shot = hero.querySelector(".lead-shot"), scene = document.querySelector("section.scene");
+    var kind = props[hero.dataset.app] || extra[hero.dataset.app], move = kind ? kind(fx, hero) : null;
+    var flyers = [].slice.call(document.querySelectorAll(".feats li, .rail img, .landscape img, .more li"));
+    var smooth = new Map(), start = null, raf = 0, moving = false;
+
+    function follow(key, target) {
+      var v = smooth.has(key) ? smooth.get(key) : target;
+      v += (target - v) * .16;
+      if (Math.abs(target - v) < .002) v = target; else moving = true;
+      smooth.set(key, v);
+      return v;
+    }
+
+    function draw(now) {
+      raf = 0; moving = false;
+      start = start || now;
+      var vh = innerHeight, intro = ease(clamp((now - start) / 1600));
+      var end = scrollY + vh >= root.scrollHeight - 2;
+      if (intro < 1) moving = true;
+      // A hero taller than the screen scrolls until its end shows, then holds.
+      hero.style.top = Math.min(0, vh - hero.offsetHeight) + "px";
+      var p = follow(hero, clamp(scrollY / hero.offsetHeight));
+      var w = hero.clientWidth, h = hero.clientHeight;
+      hero.style.transform = "scale(" + (1 - .1 * p) + ")";
+      hero.style.setProperty("--dim", .7 * p);
+      if (move) move(intro * .62 + p * .38, w, h);
+      mark.style.transform = "translateX(" + (w * (.55 - (intro * .3 + p * .9))) + "px)";
+      shot.style.transform = "perspective(1500px) translateY(" + (-p * vh * .12) + "px) rotateY(" + (-p * 24) + "deg) rotateX(" + (p * 10) + "deg) scale(" + (1 + p * .12) + ")";
+
+      if (scene) {
+        var top = scene.getBoundingClientRect().top, open = clamp((vh - top) / (vh * .55));
+        scene.style.clipPath = open < 1 ? "circle(" + (Math.pow(open, 1.2) * Math.hypot(scene.clientWidth / 2, vh * 1.2)) + "px at 50% 0)" : "";
+      }
+
+      flyers.forEach(function (el) {
+        // Measured from the untransformed layout position, so the animation cannot feed back into itself.
+        var box = el.offsetParent.getBoundingClientRect(), y = box.top + el.offsetTop;
+        if (y > vh * 1.3) { smooth.delete(el); }
+        var i = [].indexOf.call(el.parentNode.children, el), lag = el.tagName === "IMG" ? (i % 4) * .18 : (el.parentNode.classList.contains("more") ? i * .12 : (i % 2) * .15);
+        var t = ease(follow(el, end ? 1 : clamp((vh - y) / (vh * .22) - lag))), away = 1 - t;
+        el.style.opacity = t;
+        if (el.tagName === "IMG") {
+          el.style.transform = t === 1 ? "" : "translate3d(0," + (away * 40) + "px," + (-away * 500) + "px) rotateX(" + (away * 55) + "deg) rotateY(" + (away * 30) + "deg)";
+        } else if (el.parentNode.classList.contains("more")) {
+          el.style.transform = t === 1 ? "" : "perspective(600px) rotateY(" + (-away * 360) + "deg) scale(" + (1 + away * .8) + ")";
+        } else {
+          el.style.transform = t === 1 ? "" : "translateX(" + (-away * 70) + "px)";
+          el.style.filter = t === 1 ? "" : "blur(" + (away * 10) + "px)";
+        }
+      });
+      if (moving) queue();
+    }
+    function queue() { if (!raf) raf = requestAnimationFrame(draw); }
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    addEventListener("load", queue);
+    queue();
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var rail = document.querySelector(".rail"), btns = document.querySelectorAll("[data-step]");
+    motion();
+    if (!rail) return;
+    var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function update() {
+      btns[0].disabled = rail.scrollLeft < 4;
+      btns[1].disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 4;
+    }
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        rail.scrollBy({ left: Number(b.dataset.step) * (rail.firstElementChild.offsetWidth + 14), behavior: calm ? "auto" : "smooth" });
+      });
+    });
+    rail.addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    addEventListener("load", update);
+    update();
+  });
+})();
+</script>
 </head>
 <body>
-<header><div class="wrap bar">
-  <a href="/#apps">← All apps</a>
-  <a class="chip" href="/apps/krog/" hreflang="vi" lang="vi">Tiếng Việt</a>
-</div></header>
-<main class="wrap">
-  <div class="head">
-    <img src="https://play-lh.googleusercontent.com/vMjdjoHlemN3kQSCp13_SDLQ7jFMx2CPdaeStYVXHySU-NFSlIuxtX2i_4VjFrzdVbjKvTjVy-yrIxrZKBv9=s256" alt="Krog: Caveman Stress Relief icon" width="96" height="96">
-    <div>
-      <h1>Krog: Caveman Stress Relief</h1>
-      <div class="meta">Relaxation · Stress relief</div>
-    </div>
+<div class="hero" data-app="krog" style="--c1:#0b0603;--c2:#5a300b">
+<div class="mark" aria-hidden="true">Krog</div>
+<div class="fx" aria-hidden="true"></div>
+<header class="wrap bar">
+  <a href="/#apps">← All products</a>
+  <a href="/apps/krog/" hreflang="vi" lang="vi">Tiếng Việt</a>
+</header>
+<div class="wrap intro">
+  <div class="copy">
+    <img class="icon" src="https://play-lh.googleusercontent.com/vMjdjoHlemN3kQSCp13_SDLQ7jFMx2CPdaeStYVXHySU-NFSlIuxtX2i_4VjFrzdVbjKvTjVy-yrIxrZKBv9=s256" alt="" width="96" height="96">
+    <h1>Krog: Caveman Stress Relief</h1>
+    <p class="tag">Relaxation · Stress relief</p>
+    <p class="lead">Unwind by smashing stones, drawing on cave walls and reading sayings from Krog the caveman.</p>
+    <div class="stores"><a class="btn" href="https://play.google.com/store/apps/details?id=com.ruyn.krog" rel="noopener">Google Play</a></div>
   </div>
-  <p class="lead">Smash stones, draw on cave walls, read caveman wisdom. Melt stress away.</p>
-  <p><a class="btn" href="https://play.google.com/store/apps/details?id=com.ruyn.krog" rel="noopener">Get it on Google Play</a></p>
-  <h2>Features</h2>
-  <ul><li>Smash stones to let it out</li><li>Draw freely on cave walls</li><li>500+ sayings of Krog wisdom</li><li>Wisdom widget for your Android home screen</li><li>Available in English and Vietnamese</li></ul>
-  
-  <h2>Screenshots</h2>
-  <div class="shots" tabindex="0">
-<img src="https://play-lh.googleusercontent.com/7s4Ey0W8cH7515s21bGwOj5hcTZ2_68L0v-Tnjhxmptb5oJpvFgR6q6RFThHH6zK3ewjmUyHavQyrMZ8enQLMbk=h560" alt="Krog: Caveman Stress Relief — screenshots 1" loading="lazy">
-<img src="https://play-lh.googleusercontent.com/X7K384pGOW-MfxGjt3jgx66VXcM-Jx9oKvR1fHg3hczD08V0hWGSRP8YNziqx5v4CMXRHKVPAMv0zrNP1VVJZg=h560" alt="Krog: Caveman Stress Relief — screenshots 2" loading="lazy">
-<img src="https://play-lh.googleusercontent.com/YhMIDVbqqSC-6m2P_Q8B3CWrmxXXKj_2UygFnScJOAabnf-n9RfMUeN3XPHHLd6yPMeif41TgD-doPGNEPU_4cg=h560" alt="Krog: Caveman Stress Relief — screenshots 3" loading="lazy">
-  </div>
-  <p><a href="/privacy/krog/">Privacy policy</a></p>
-  <h2>More apps</h2>
-  <ul><li><a href="/en/apps/cubesnap/">CubeSnap: Rubik Solver 3D</a></li><li><a href="/en/apps/number-garden/">Number Garden: Math for Kids</a></li><li><a href="/en/apps/ho-chieu-nhi/">Little Passport</a></li><li><a href="/en/apps/paperly/">Paperly: PDF Document Scanner</a></li><li><a href="/en/apps/smart-sight/">Smart Sight Assistant</a></li><li><a href="/en/apps/melt-up/">Melt Up! – Ice Cube Climber</a></li></ul>
+  <div class="lead-shot gallery shots"><img src="https://play-lh.googleusercontent.com/7s4Ey0W8cH7515s21bGwOj5hcTZ2_68L0v-Tnjhxmptb5oJpvFgR6q6RFThHH6zK3ewjmUyHavQyrMZ8enQLMbk=h560" alt="Krog: Caveman Stress Relief — screenshots 1" width="315" height="560"></div>
+</div>
+</div>
+<main class="wrap" style="--c1:#0b0603;--c2:#5a300b">
+  <section>
+    <h2>Features</h2>
+    <ul class="feats"><li>Smash stones to release tension</li><li>Draw freely on the cave wall</li><li>More than 500 sayings from Krog</li><li>A sayings widget for your home screen</li><li>Available in English and Vietnamese</li></ul>
+  </section>
+  <section class="scene">
+    <div class="head"><h2>Screenshots</h2><div class="arrows"><button type="button" data-step="-1" aria-label="Previous screenshot">←</button><button type="button" data-step="1" aria-label="Next screenshot">→</button></div></div>
+    <div class="rail" tabindex="0" role="region" aria-label="Krog: Caveman Stress Relief — screenshots"><img src="https://play-lh.googleusercontent.com/7s4Ey0W8cH7515s21bGwOj5hcTZ2_68L0v-Tnjhxmptb5oJpvFgR6q6RFThHH6zK3ewjmUyHavQyrMZ8enQLMbk=h560" alt="Krog: Caveman Stress Relief — screenshots 1" width="315" height="560" loading="lazy">
+<img src="https://play-lh.googleusercontent.com/X7K384pGOW-MfxGjt3jgx66VXcM-Jx9oKvR1fHg3hczD08V0hWGSRP8YNziqx5v4CMXRHKVPAMv0zrNP1VVJZg=h560" alt="Krog: Caveman Stress Relief — screenshots 2" width="315" height="560" loading="lazy">
+<img src="https://play-lh.googleusercontent.com/YhMIDVbqqSC-6m2P_Q8B3CWrmxXXKj_2UygFnScJOAabnf-n9RfMUeN3XPHHLd6yPMeif41TgD-doPGNEPU_4cg=h560" alt="Krog: Caveman Stress Relief — screenshots 3" width="315" height="560" loading="lazy"></div>
+  </section>
+  <section>
+    <h2>More from Takaction</h2>
+    <ul class="more"><li><a href="/en/apps/ink-clash/"><img class="icon" src="/assets/ink-clash.png" alt="" width="72" height="72"><span>Ink Clash</span></a></li><li><a href="/en/apps/cubesnap/"><img class="icon" src="https://play-lh.googleusercontent.com/lTiqbnicWCLmoQe8ysFGA5iKYje95dNi24FUyRQKBpumkAUPPanMRlsP-Hi38fJR5f1R8d-HChP2eJJidkR9i5g=s256" alt="" width="72" height="72"><span>CubeSnap</span></a></li><li><a href="/en/apps/number-garden/"><img class="icon" src="https://play-lh.googleusercontent.com/efFogaojQLZTU2l4gcl7fK_J6Oy2XItsgWCTWgjhVXs4RflQm3CX4ubGd8LuAC4BnmoQbB7SofJMRZ0SnJJd=s256" alt="" width="72" height="72"><span>Number Garden</span></a></li><li><a href="/en/apps/ho-chieu-nhi/"><img class="icon" src="/assets/ho-chieu-nhi.png" alt="" width="72" height="72"><span>Little Passport</span></a></li><li><a href="/en/apps/paperly/"><img class="icon" src="/assets/paperly.png" alt="" width="72" height="72"><span>Paperly</span></a></li><li><a href="/en/apps/smart-sight/"><span class="icon eye" aria-hidden="true" style="width:72px;height:72px"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 24s7.5-13 21-13 21 13 21 13-7.5 13-21 13S3 24 3 24z"/><circle cx="24" cy="24" r="6.5"/></svg></span><span>Smart Sight Assistant</span></a></li><li><a href="/en/apps/melt-up/"><img class="icon" src="/assets/melt-up.png" alt="" width="72" height="72"><span>Melt Up!</span></a></li></ul>
+  </section>
 </main>
-<footer><div class="wrap">© Takaction · <a href="/">Home</a></div></footer>
+<footer><div class="wrap">
+  <a href="/privacy/krog/">Privacy policy</a>
+  <a href="mailto:takcationsupport@gmail.com">Support: takcationsupport@gmail.com</a>
+  <a href="/">© Takaction · Home</a>
+</div></footer>
 </body>
 </html>

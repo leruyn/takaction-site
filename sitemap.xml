@@ -4,6 +4,18 @@
     <loc>https://takaction.netlify.app/</loc>
   </url>
   <url>
+    <loc>https://takaction.netlify.app/apps/ink-clash/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://takaction.netlify.app/apps/ink-clash/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://takaction.netlify.app/en/apps/ink-clash/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://takaction.netlify.app/en/apps/ink-clash/"/>
+  </url>
+  <url>
+    <loc>https://takaction.netlify.app/en/apps/ink-clash/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://takaction.netlify.app/apps/ink-clash/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://takaction.netlify.app/en/apps/ink-clash/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://takaction.netlify.app/en/apps/ink-clash/"/>
+  </url>
+  <url>
     <loc>https://takaction.netlify.app/apps/cubesnap/</loc>
     <xhtml:link rel="alternate" hreflang="vi" href="https://takaction.netlify.app/apps/cubesnap/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takaction.netlify.app/en/apps/cubesnap/"/>
@@ -86,6 +98,9 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://takaction.netlify.app/apps/melt-up/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takaction.netlify.app/en/apps/melt-up/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takaction.netlify.app/en/apps/melt-up/"/>
+  </url>
+  <url>
+    <loc>https://takaction.netlify.app/privacy/ink-clash/</loc>
   </url>
   <url>
     <loc>https://takaction.netlify.app/privacy/cubesnap/</loc>

@@ -4,6 +4,8 @@
 Run from anywhere:  python3 tools/build-app-pages.py
 Output: apps/<slug>/index.html (VI), en/apps/<slug>/index.html (EN), apps/apps.css, sitemap.xml
 
+Releasing on a store: paste its URL into LINKS in index.html and re-run. No page text changes.
+
 The app texts, links and screenshots are read from index.html, so edit them there
 and re-run. Only the search titles below live here. Do not hand-edit the output.
 """
@@ -17,6 +19,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # id in index.html: (slug, i18n prefix, schema category, {lang: end of the <title>})
 APPS = {
+    "inkclash": ("ink-clash", "ink", "GameApplication",
+                 {"vi": "Game đối kháng nét mực", "en": "Hand-drawn fighting game"}),
     "cubesnap": ("cubesnap", "cube", "GameApplication",
                  {"vi": "Giải Rubik bằng camera", "en": "Solve your cube with the camera"}),
     "numbergarden": ("number-garden", "ng", "EducationalApplication",
@@ -36,22 +40,229 @@ NAMES = {
     "hochieunhi": {"vi": "Hộ Chiếu Nhí", "en": "Little Passport"},
 }
 UI = {
-    "vi": {"home": "Trang chủ", "all": "Tất cả ứng dụng", "switch": "English", "feats": "Tính năng",
-           "shots": "Ảnh màn hình", "art": "Hình minh họa", "other": "Ứng dụng khác"},
-    "en": {"home": "Home", "all": "All apps", "switch": "Tiếng Việt", "feats": "Features",
-           "shots": "Screenshots", "art": "Illustrations", "other": "More apps"},
+    "vi": {"home": "Trang chủ", "all": "Tất cả sản phẩm", "switch": "English", "feats": "Tính năng",
+           "shots": "Hình ảnh", "art": "Hình minh họa", "other": "Sản phẩm khác", "soon": "Sắp ra mắt",
+           "prev": "Ảnh trước", "next": "Ảnh sau"},
+    "en": {"home": "Home", "all": "All products", "switch": "Tiếng Việt", "feats": "Features",
+           "shots": "Screenshots", "art": "Illustrations", "other": "More from Takaction", "soon": "Coming soon",
+           "prev": "Previous screenshot", "next": "Next screenshot"},
 }
+# Scene colours, the same as on the home page.
+COLOURS = {
+    "cubesnap": ("#0d0b33", "#35309e"), "paperly": ("#031f1c", "#0f6d5e"), "hochieunhi": ("#07285a", "#1d6fc4"),
+    "numbergarden": ("#06281a", "#1d7446"), "krog": ("#0b0603", "#5a300b"), "inkclash": ("#22070a", "#8f2228"),
+    "meltup": ("#052139", "#14699c"), "smartsight": ("#150d3f", "#5433b4"),
+}
+EYE = ('<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">'
+       '<path d="M3 24s7.5-13 21-13 21 13 21 13-7.5 13-21 13S3 24 3 24z"/><circle cx="24" cy="24" r="6.5"/></svg>')
+MAIL = "takcationsupport@gmail.com"
 
-CSS = """.head img,.head .noicon{width:96px;height:96px;border-radius:22px}
-.lead{font-size:1.1rem;color:var(--muted);margin-top:18px}
-.btn{display:inline-block;margin:8px 10px 8px 0;padding:12px 20px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
-.soon{display:inline-block;margin:8px 0;color:var(--muted);font-weight:600}
-.shots{display:flex;gap:14px;overflow-x:auto;padding-bottom:12px}
-.shots img{height:420px;width:auto;flex:none;border-radius:16px;border:1px solid var(--line)}
-.shots.wide img{height:240px}
-.bar .chip{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
-@media (max-width:720px){.shots img{height:320px}.shots.wide img{height:170px}}
+# Self-contained: the policy pages keep privacy/policy.css.
+CSS = """:root{--bg:#fff;--ink:#14161a;--muted:#565a62;--line:#dddfe3;--soft:#f4f5f6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111215;--ink:#eceef1;--muted:#a9adb5;--line:#2e3035;--soft:#1a1c20}}
+:root[data-theme=dark]{--bg:#111215;--ink:#eceef1;--muted:#a9adb5;--line:#2e3035;--soft:#1a1c20}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.65 "Be Vietnam Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:3px}
+h1,h2{font-weight:700;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+.hero{background:radial-gradient(120% 100% at 72% 40%,var(--c2),var(--c1) 72%);color:#fff;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;font-size:.92rem}
+.bar a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.bar a:hover{text-decoration:underline}
+.intro{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:center;padding-block:24px 64px}
+.icon{width:96px;height:96px;border-radius:22px;box-shadow:0 18px 36px -18px rgba(0,0,0,.7)}
+.icon.eye{display:grid;place-items:center;background:#5b37e0}
+.icon.eye svg{width:58%;height:58%}
+h1{font-size:clamp(2.1rem,5vw,3.6rem);margin-top:22px}
+.tag{opacity:.78;margin-top:8px;font-size:.95rem}
+.lead{font-size:1.15rem;max-width:46ch;margin-top:18px}
+.stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:12px 22px;border-radius:12px;background:#fff;color:#111;font-weight:500;text-decoration:none}
+.btn:hover{text-decoration:underline}
+.btn.off{background:none;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.lead-shot{justify-self:center}
+.lead-shot img{border-radius:18px;box-shadow:0 40px 70px -35px rgba(0,0,0,.75);height:auto;width:auto;max-height:560px}
+.lead-shot.wide img{max-height:none;width:100%}
+h2{font-size:clamp(1.4rem,2.6vw,2rem)}
+section{padding-top:72px}
+.feats{list-style:none;padding:0;margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;border-top:1px solid var(--ink);counter-reset:f}
+.feats li{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid var(--line);counter-increment:f}
+.feats li::before{content:counter(f,decimal-leading-zero);color:var(--muted);font-variant-numeric:tabular-nums}
+.head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:inherit;cursor:pointer}
+.arrows button:disabled{opacity:.35;cursor:default}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:24px}
+.rail::-webkit-scrollbar{display:none}
+.rail img{flex:none;height:520px;width:auto;max-width:none;border-radius:14px;background:var(--soft);scroll-snap-align:start}
+.landscape{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.landscape img{width:100%;height:auto;border-radius:14px;background:var(--soft)}
+.more{list-style:none;padding:0;margin-top:24px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:20px 12px}
+.more a{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;text-decoration:none;font-size:.82rem;line-height:1.35}
+.more .icon{width:min(100%,72px);height:auto;aspect-ratio:1;border-radius:22%;transition:translate .25s}
+.more a:hover .icon{translate:0 -4px}
+.more a:hover span{text-decoration:underline}
+footer{margin-top:80px;padding-block:20px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:0 24px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (max-width:760px){.intro{grid-template-columns:minmax(0,1fr);gap:36px;padding-bottom:48px}.lead-shot img{max-height:440px}.feats,.landscape{grid-template-columns:minmax(0,1fr)}.rail img{height:420px}.more{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.lead-shot{position:relative}
+.mark,.fx{display:none}
+.feats,.rail,.landscape,.more{position:relative}
+.story .hero{position:sticky;top:0;z-index:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.story .hero>.wrap{position:relative;z-index:2}
+.story .intro{flex:1}
+.story .hero::after{content:"";position:absolute;inset:0;z-index:3;background:#000;opacity:var(--dim,0);pointer-events:none}
+.story main,.story footer{position:relative;z-index:1;background:var(--bg)}
+.story main{width:100%;overflow-x:clip}
+.story main>section>*{width:min(1080px,100% - 40px);margin-inline:auto}
+.story main>section.scene{margin-top:72px;padding-block:72px;color:#fff;background:radial-gradient(90% 70% at 50% 35%,var(--c2),var(--c1) 75%)}
+.story .scene .arrows button{color:#fff;border-color:rgba(255,255,255,.35)}
+.story .scene .rail{padding-block:48px;margin-top:0;perspective:1400px}
+.story .scene .landscape{perspective:1400px}
+.story footer{margin-top:0;padding-top:80px;border-top:0}
+.story .copy>*{animation:slide .8s cubic-bezier(.2,.7,.2,1) backwards}
+.story .copy>.icon{animation:spin 1.1s cubic-bezier(.2,.7,.2,1) backwards}
+.story .copy>:nth-child(2){animation-delay:.08s}.story .copy>:nth-child(3){animation-delay:.14s}.story .copy>:nth-child(4){animation-delay:.2s}.story .copy>:nth-child(5){animation-delay:.26s}
+.story .lead-shot img{animation:depth 1.2s cubic-bezier(.2,.7,.2,1) .15s backwards}
+@keyframes slide{from{opacity:0;transform:translateX(-70px);filter:blur(12px)}}
+@keyframes spin{from{opacity:0;transform:perspective(600px) rotateY(-360deg) scale(2.4)}}
+@keyframes depth{from{opacity:0;transform:perspective(1500px) translate3d(0,40vh,-500px) rotateX(55deg)}}
+__FX__
+@media (max-width:760px){.cube{display:none}.story .hero .fx{opacity:.4}}
 """
+
+SCRIPT = """<script>
+(function () {
+  try { var t = localStorage.getItem("tk-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
+  var ease = function (v) { return 1 - Math.pow(1 - v, 3); };
+  var make = function (tag, cls) { var n = document.createElement(tag); n.className = cls; return n; };
+  var root = document.documentElement;
+  function motion() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || innerHeight < 600) return;
+__PROPS__
+    // Scenes for the products the home page only shows as cards.
+    var extra = {
+      inkclash: function (fx) {
+        var list = [];
+        for (var i = 0; i < 9; i++) { var n = make("div", "slash"); fx.appendChild(n); list.push(n); }
+        return function (p, w, h) {
+          list.forEach(function (n, i) {
+            var u = (i * .618 + p * (.8 + (i % 3) * .5)) % 1;
+            n.style.transform = "translate(" + (w * (u * 1.5 - .35)) + "px," + (h * ((i * .29) % 1)) + "px) rotate(-18deg) scaleX(" + (.4 + (i % 4) * .3) + ")";
+          });
+        };
+      },
+      meltup: function (fx) {
+        var list = [];
+        for (var i = 0; i < 28; i++) { var n = make("div", "drop"); fx.appendChild(n); list.push(n); }
+        return function (p, w, h) {
+          list.forEach(function (n, i) {
+            var fall = (p * (1 + (i % 5) * .3) + (i * .618) % 1) % 1;
+            n.style.transform = "translate(" + (w * ((i * .377) % 1)) + "px," + (h * fall) + "px) rotate(45deg)";
+            n.style.opacity = .8 - fall * .6;
+          });
+        };
+      },
+      smartsight: function (fx) {
+        var list = [];
+        for (var i = 0; i < 5; i++) { var n = make("div", "ring"); fx.appendChild(n); list.push(n); }
+        return function (p, w, h) {
+          list.forEach(function (n, i) {
+            var u = (p * 1.6 + i / list.length) % 1;
+            n.style.transform = "translate(" + (w * (w > 760 ? .72 : .5) - 100) + "px," + (h * (w > 760 ? .5 : .75) - 100) + "px) scale(" + (.5 + u * 4) + ")";
+            n.style.opacity = .5 * (1 - u);
+          });
+        };
+      }
+    };
+
+    root.classList.add("story");
+    var hero = document.querySelector(".hero"), fx = hero.querySelector(".fx"), mark = hero.querySelector(".mark");
+    var shot = hero.querySelector(".lead-shot"), scene = document.querySelector("section.scene");
+    var kind = props[hero.dataset.app] || extra[hero.dataset.app], move = kind ? kind(fx, hero) : null;
+    var flyers = [].slice.call(document.querySelectorAll(".feats li, .rail img, .landscape img, .more li"));
+    var smooth = new Map(), start = null, raf = 0, moving = false;
+
+    function follow(key, target) {
+      var v = smooth.has(key) ? smooth.get(key) : target;
+      v += (target - v) * .16;
+      if (Math.abs(target - v) < .002) v = target; else moving = true;
+      smooth.set(key, v);
+      return v;
+    }
+
+    function draw(now) {
+      raf = 0; moving = false;
+      start = start || now;
+      var vh = innerHeight, intro = ease(clamp((now - start) / 1600));
+      var end = scrollY + vh >= root.scrollHeight - 2;
+      if (intro < 1) moving = true;
+      // A hero taller than the screen scrolls until its end shows, then holds.
+      hero.style.top = Math.min(0, vh - hero.offsetHeight) + "px";
+      var p = follow(hero, clamp(scrollY / hero.offsetHeight));
+      var w = hero.clientWidth, h = hero.clientHeight;
+      hero.style.transform = "scale(" + (1 - .1 * p) + ")";
+      hero.style.setProperty("--dim", .7 * p);
+      if (move) move(intro * .62 + p * .38, w, h);
+      mark.style.transform = "translateX(" + (w * (.55 - (intro * .3 + p * .9))) + "px)";
+      shot.style.transform = "perspective(1500px) translateY(" + (-p * vh * .12) + "px) rotateY(" + (-p * 24) + "deg) rotateX(" + (p * 10) + "deg) scale(" + (1 + p * .12) + ")";
+
+      if (scene) {
+        var top = scene.getBoundingClientRect().top, open = clamp((vh - top) / (vh * .55));
+        scene.style.clipPath = open < 1 ? "circle(" + (Math.pow(open, 1.2) * Math.hypot(scene.clientWidth / 2, vh * 1.2)) + "px at 50% 0)" : "";
+      }
+
+      flyers.forEach(function (el) {
+        // Measured from the untransformed layout position, so the animation cannot feed back into itself.
+        var box = el.offsetParent.getBoundingClientRect(), y = box.top + el.offsetTop;
+        if (y > vh * 1.3) { smooth.delete(el); }
+        var i = [].indexOf.call(el.parentNode.children, el), lag = el.tagName === "IMG" ? (i % 4) * .18 : (el.parentNode.classList.contains("more") ? i * .12 : (i % 2) * .15);
+        var t = ease(follow(el, end ? 1 : clamp((vh - y) / (vh * .22) - lag))), away = 1 - t;
+        el.style.opacity = t;
+        if (el.tagName === "IMG") {
+          el.style.transform = t === 1 ? "" : "translate3d(0," + (away * 40) + "px," + (-away * 500) + "px) rotateX(" + (away * 55) + "deg) rotateY(" + (away * 30) + "deg)";
+        } else if (el.parentNode.classList.contains("more")) {
+          el.style.transform = t === 1 ? "" : "perspective(600px) rotateY(" + (-away * 360) + "deg) scale(" + (1 + away * .8) + ")";
+        } else {
+          el.style.transform = t === 1 ? "" : "translateX(" + (-away * 70) + "px)";
+          el.style.filter = t === 1 ? "" : "blur(" + (away * 10) + "px)";
+        }
+      });
+      if (moving) queue();
+    }
+    function queue() { if (!raf) raf = requestAnimationFrame(draw); }
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    addEventListener("load", queue);
+    queue();
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var rail = document.querySelector(".rail"), btns = document.querySelectorAll("[data-step]");
+    motion();
+    if (!rail) return;
+    var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function update() {
+      btns[0].disabled = rail.scrollLeft < 4;
+      btns[1].disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 4;
+    }
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        rail.scrollBy({ left: Number(b.dataset.step) * (rail.firstElementChild.offsetWidth + 14), behavior: calm ? "auto" : "smooth" });
+      });
+    });
+    rail.addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    addEventListener("load", update);
+    update();
+  });
+})();
+</script>"""
 
 
 def strings(source):
@@ -71,7 +282,7 @@ def card(source, app_id):
     play = re.search(r'href="(https://play\.google\.com/store/apps/details[^"]+)"', block)
     name = re.search(r"<h3>(.*?)</h3>", block).group(1)
     shots = []
-    for tag in re.findall(r"<img loading=\"lazy\"[^>]*>", block.split('class="shots', 1)[1]):
+    for tag in re.findall(r'<img [^>]*loading="lazy"[^>]*>', block.split('class="shots', 1)[1]):
         local = re.search(r'data-shot="([^"]+)"', tag)
         size = re.search(r'width="(\d+)" height="(\d+)"', tag)
         shots.append((local.group(1) if local else None,
@@ -84,6 +295,22 @@ def card(source, app_id):
         "shots": shots,
         "wide": 'class="shots wide"' in block,
     }
+
+
+def store_links(source):
+    """Return {key: url} from the LINKS object in index.html; empty values are left out."""
+    table = source[source.index("var LINKS = {"):source.index("};", source.index("var LINKS = {"))]
+    return {k: v for k, v in re.findall(r'"((?:ios|play)\.\w+)": "([^"]*)"', table) if v}
+
+
+def shared_effects(source):
+    """The per-app scroll effects live in index.html; the detail pages reuse that code."""
+    js = source[source.index("  var span = function (v, a, b)"):source.index("  var scenes = panels.map")]
+    css = source[source.index("  .story .mark {"):source.index("  .story .rail { display: flex;")]
+    css += """.slash { width: 260px; height: 5px; border-radius: 50%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.75)); }
+.drop { width: 12px; height: 12px; border-radius: 0 50% 50% 50%; background: #a8e4ff; }
+.ring { width: 200px; height: 200px; border-radius: 50%; border: 2px solid #fff; }"""
+    return js.rstrip(), css.rstrip()
 
 
 def url(path):
@@ -99,11 +326,21 @@ def alternates(vi, en):
                      for lang, path in (("vi", vi), ("en", en), ("x-default", en)))
 
 
-def page(app_id, lang, cards, text):
+def page(app_id, lang, cards, text, links, script):
     slug, prefix, category, titles = APPS[app_id]
     c, t, u = cards[app_id], text[lang], UI[lang]
     e = html.escape
-    name = NAMES.get(app_id, {}).get(lang, c["name"])
+
+    def name_of(a):
+        return NAMES.get(a, {}).get(lang, cards[a]["name"])
+
+    def icon_of(a, size):
+        src = cards[a]["icon"]
+        if not src:
+            return f'<span class="icon eye" aria-hidden="true" style="width:{size}px;height:{size}px">{EYE}</span>'
+        return f'<img class="icon" src="{e(url(src))}" alt="" width="{size}" height="{size}">'
+
+    name = name_of(app_id)
     desc = t[f"{prefix}_d"]
     feats = [t[k] for k in sorted((k for k in t if re.fullmatch(prefix + r"_f\d+", k)),
                                   key=lambda k: int(k.rsplit("f", 1)[1]))]
@@ -111,8 +348,11 @@ def page(app_id, lang, cards, text):
     canonical = SITE + path_of(slug, lang)
     icon = url(c["icon"]) if c["icon"] else None
     image = (icon if icon.startswith("http") else SITE + icon) if icon else f"{SITE}/assets/logo-512.png"
-    shots = [url("assets/shots/" + local.replace("*", lang)) if local else src
-             for local, src, _ in c["shots"]]
+    shots = [(url("assets/shots/" + local.replace("*", lang)) if local else src, size)
+             for local, src, size in c["shots"]]
+
+    play = c["play"] or links.get("play." + app_id)
+    ios = links.get("ios." + app_id)
 
     schema = [{
         "@context": "https://schema.org",
@@ -122,7 +362,7 @@ def page(app_id, lang, cards, text):
             {"@type": "ListItem", "position": 2, "name": name, "item": canonical},
         ],
     }]
-    if c["play"]:  # unreleased apps are not described as installable software
+    if play or ios:  # unreleased apps are not described as installable software
         schema.append({
             "@context": "https://schema.org",
             "@type": "MobileApplication",
@@ -131,28 +371,47 @@ def page(app_id, lang, cards, text):
             "url": canonical,
             "inLanguage": lang,
             "applicationCategory": category,
-            "operatingSystem": "Android",
+            "operatingSystem": ", ".join(n for n, u_ in (("Android", play), ("iOS", ios)) if u_),
             "image": image,
-            "screenshot": [s if s.startswith("http") else SITE + s for s in shots],
-            "installUrl": c["play"],
+            "screenshot": [s if s.startswith("http") else SITE + s for s, _ in shots],
+            "installUrl": play or ios,
             "author": {"@type": "Organization", "name": "Takaction", "url": SITE + "/"},
         })
     ld = json.dumps(schema, ensure_ascii=False, indent=1).replace("<", "\\u003c")
 
-    head_icon = (f'<img src="{e(icon)}" alt="{e(name)} icon" width="96" height="96">' if icon
-                 else '<div class="noicon" aria-hidden="true">👁</div>')
-    store = (f'<a class="btn" href="{e(c["play"])}" rel="noopener">{e(t["get"])}</a>' if c["play"]
-             else f'<span class="soon">Google Play · {e(t["soon"])}</span>')
+    # A store shows up only once it has a link; with none, the product is simply "coming soon".
+    buttons = "".join(f'<a class="btn" href="{e(href)}" rel="noopener">{label}</a>'
+                      for href, label in ((play, "Google Play"), (ios, "App Store")) if href)
+    buttons = buttons or f'<span class="btn off">{u["soon"]}</span>'
+
     kind = u["art"] if app_id == "smartsight" else u["shots"]
-    images = "\n".join(
-        f'<img src="{e(s)}" alt="{e(name)} — {e(kind.lower())} {i}" loading="lazy"'
-        + (f' width="{size[0]}" height="{size[1]}"' if size else "") + ">"
-        for i, (s, (_, _, size)) in enumerate(zip(shots, c["shots"]), 1))
-    note = f'<p>{e(t["pp_note"])}</p>' if app_id == "paperly" else ""
+
+    def img(n, src, size, lazy=True):
+        dims = f' width="{size[0]}" height="{size[1]}"' if size else ""
+        return (f'<img src="{e(src)}" alt="{e(name)} — {e(kind.lower())} {n}"{dims}'
+                + (' loading="lazy">' if lazy else ">"))
+
+    is_wide = lambda size: bool(size) and int(size[0]) > int(size[1])
+    tall = [img(n, s, z) for n, (s, z) in enumerate(shots, 1) if not is_wide(z)]
+    wide = [img(n, s, z) for n, (s, z) in enumerate(shots, 1) if is_wide(z)]
+    first_src, first_size = shots[0]
+    hero_shot = img(1, first_src, first_size, lazy=False)
+
+    gallery = ""
+    if tall:
+        gallery += (f'<div class="rail" tabindex="0" role="region" aria-label="{e(name)} — {e(kind.lower())}">'
+                    + "\n".join(tall) + "</div>")
+    if wide:
+        gallery += '<div class="landscape">' + "\n".join(wide) + "</div>"
+    arrows = (f'<div class="arrows"><button type="button" data-step="-1" aria-label="{u["prev"]}">←</button>'
+              f'<button type="button" data-step="1" aria-label="{u["next"]}">→</button></div>') if tall else ""
+
+    support = f'<a href="mailto:{MAIL}">{e(t["support"])}: {MAIL}</a>'
     others = "".join(
-        f'<li><a href="{path_of(APPS[a][0], lang)}">{e(NAMES.get(a, {}).get(lang, cards[a]["name"]))}</a></li>'
+        f'<li><a href="{path_of(APPS[a][0], lang)}">{icon_of(a, 72)}<span>{e(name_of(a).split(":")[0].split(" – ")[0])}</span></a></li>'
         for a in APPS if a != app_id)
     other_lang = "en" if lang == "vi" else "vi"
+    c1, c2 = COLOURS[app_id]
 
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -171,40 +430,54 @@ def page(app_id, lang, cards, text):
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{e(image)}">
 <meta name="twitter:card" content="summary">
+<meta name="theme-color" content="{c1}">
 <link rel="icon" type="image/png" href="/assets/logo-64.png">
-<link rel="stylesheet" href="/privacy/policy.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/apps/apps.css">
 <script type="application/ld+json">
 {ld}
 </script>
+{script}
 </head>
 <body>
-<header><div class="wrap bar">
+<div class="hero" data-app="{app_id}" style="--c1:{c1};--c2:{c2}">
+<div class="mark" aria-hidden="true">{e(name.split(":")[0].split(" – ")[0])}</div>
+<div class="fx" aria-hidden="true"></div>
+<header class="wrap bar">
   <a href="/#apps">← {u["all"]}</a>
-  <a class="chip" href="{path_of(slug, other_lang)}" hreflang="{other_lang}" lang="{other_lang}">{u["switch"]}</a>
-</div></header>
-<main class="wrap">
-  <div class="head">
-    {head_icon}
-    <div>
-      <h1>{e(name)}</h1>
-      <div class="meta">{e(t[f"{prefix}_tag"])}</div>
-    </div>
+  <a href="{path_of(slug, other_lang)}" hreflang="{other_lang}" lang="{other_lang}">{u["switch"]}</a>
+</header>
+<div class="wrap intro">
+  <div class="copy">
+    {icon_of(app_id, 96)}
+    <h1>{e(name)}</h1>
+    <p class="tag">{e(t[f"{prefix}_tag"])}</p>
+    <p class="lead">{e(desc)}</p>
+    <div class="stores">{buttons}</div>
   </div>
-  <p class="lead">{e(desc)}</p>
-  <p>{store}</p>
-  <h2>{u["feats"]}</h2>
-  <ul>{"".join(f"<li>{e(f)}</li>" for f in feats)}</ul>
-  {note}
-  <h2>{kind}</h2>
-  <div class="shots{" wide" if c["wide"] else ""}" tabindex="0">
-{images}
-  </div>
-  <p><a href="/privacy/{slug}/">{e(t["policy"])}</a></p>
-  <h2>{u["other"]}</h2>
-  <ul>{others}</ul>
+  <div class="lead-shot gallery shots{" wide" if is_wide(first_size) else ""}">{hero_shot}</div>
+</div>
+</div>
+<main class="wrap" style="--c1:{c1};--c2:{c2}">
+  <section>
+    <h2>{u["feats"]}</h2>
+    <ul class="feats">{"".join(f"<li>{e(f)}</li>" for f in feats)}</ul>
+  </section>
+  <section class="scene">
+    <div class="head"><h2>{kind}</h2>{arrows}</div>
+    {gallery}
+  </section>
+  <section>
+    <h2>{u["other"]}</h2>
+    <ul class="more">{others}</ul>
+  </section>
 </main>
-<footer><div class="wrap">© Takaction · <a href="/">{u["home"]}</a></div></footer>
+<footer><div class="wrap">
+  <a href="/privacy/{slug}/">{e(t["policy"])}</a>
+  {support}
+  <a href="/">© Takaction · {u["home"]}</a>
+</div></footer>
 </body>
 </html>
 """
@@ -237,10 +510,13 @@ def main():
     source = (ROOT / "index.html").read_text(encoding="utf-8")
     text = strings(source)
     cards = {app_id: card(source, app_id) for app_id in APPS}
+    links = store_links(source)
+    js, fx_css = shared_effects(source)
+    script = SCRIPT.replace("__PROPS__", js)
     for app_id, (slug, *_) in APPS.items():
         for lang in ("vi", "en"):
-            write(ROOT / path_of(slug, lang).strip("/") / "index.html", page(app_id, lang, cards, text))
-    write(ROOT / "apps" / "apps.css", CSS)
+            write(ROOT / path_of(slug, lang).strip("/") / "index.html", page(app_id, lang, cards, text, links, script))
+    write(ROOT / "apps" / "apps.css", CSS.replace("__FX__", fx_css))
     write(ROOT / "sitemap.xml", sitemap())
 
 
