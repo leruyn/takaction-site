@@ -1,3 +1,6 @@
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mail{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none}
 :root{--bg:#fff;--ink:#14161a;--muted:#565a62;--line:#dddfe3;--soft:#f4f5f6}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111215;--ink:#eceef1;--muted:#a9adb5;--line:#2e3035;--soft:#1a1c20}}
 :root[data-theme=dark]{--bg:#111215;--ink:#eceef1;--muted:#a9adb5;--line:#2e3035;--soft:#1a1c20}

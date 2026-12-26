@@ -70,6 +70,14 @@
 <script>
 (function () {
   try { var t = localStorage.getItem("tk-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  // Copy deterrent for casual visitors. Links and the support address keep the normal menu.
+  ["contextmenu", "copy", "cut", "dragstart"].forEach(function (type) {
+    document.addEventListener(type, function (ev) {
+      var at = ev.target.nodeType === 1 ? ev.target : ev.target.parentElement;
+      if (type === "dragstart" ? !(at && at.tagName === "IMG") && at && at.closest("a") : at && at.closest(type === "contextmenu" ? "a" : ".mail")) return;
+      ev.preventDefault();
+    });
+  });
   var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
   var ease = function (v) { return 1 - Math.pow(1 - v, 3); };
   var make = function (tag, cls) { var n = document.createElement(tag); n.className = cls; return n; };
@@ -275,7 +283,7 @@
     <h1>Number Garden: Math for Kids</h1>
     <p class="tag">Education · Kids 5+</p>
     <p class="lead">Helps children aged 5 and up learn counting, addition and subtraction through math crosswords. No ads.</p>
-    <div class="stores"><a class="btn" href="https://play.google.com/store/apps/details?id=com.leruyn.vuonso" rel="noopener">Google Play</a></div>
+    <div class="stores"><a class="btn" href="https://play.google.com/store/apps/details?id=com.leruyn.vuonso" target="_blank" rel="noopener">Google Play</a></div>
   </div>
   <div class="lead-shot gallery shots"><img src="https://play-lh.googleusercontent.com/2endaAnR732hZllnnr3ptLvpmJqMkbr-VcHnNaheC5vpPspOwAeXh9jY6UentEMyM4wP7C3XDMJi5rQvBMWX47U=h560" alt="Number Garden: Math for Kids — screenshots 1" width="315" height="560"></div>
 </div>
@@ -298,7 +306,7 @@
 </main>
 <footer><div class="wrap">
   <a href="/privacy/number-garden/">Privacy policy</a>
-  <a href="mailto:takcationsupport@gmail.com">Support: takcationsupport@gmail.com</a>
+  <a class="mail" href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#116;&#97;&#107;&#99;&#97;&#116;&#105;&#111;&#110;&#115;&#117;&#112;&#112;&#111;&#114;&#116;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">Support: &#116;&#97;&#107;&#99;&#97;&#116;&#105;&#111;&#110;&#115;&#117;&#112;&#112;&#111;&#114;&#116;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a>
   <a href="/">© Takaction · Home</a>
 </div></footer>
 </body>

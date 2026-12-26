@@ -58,7 +58,10 @@ EYE = ('<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" st
 MAIL = "takcationsupport@gmail.com"
 
 # Self-contained: the policy pages keep privacy/policy.css.
-CSS = """:root{--bg:#fff;--ink:#14161a;--muted:#565a62;--line:#dddfe3;--soft:#f4f5f6}
+CSS = """body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mail{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none}
+:root{--bg:#fff;--ink:#14161a;--muted:#565a62;--line:#dddfe3;--soft:#f4f5f6}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111215;--ink:#eceef1;--muted:#a9adb5;--line:#2e3035;--soft:#1a1c20}}
 :root[data-theme=dark]{--bg:#111215;--ink:#eceef1;--muted:#a9adb5;--line:#2e3035;--soft:#1a1c20}
 *{box-sizing:border-box;margin:0}
@@ -138,6 +141,14 @@ __FX__
 SCRIPT = """<script>
 (function () {
   try { var t = localStorage.getItem("tk-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  // Copy deterrent for casual visitors. Links and the support address keep the normal menu.
+  ["contextmenu", "copy", "cut", "dragstart"].forEach(function (type) {
+    document.addEventListener(type, function (ev) {
+      var at = ev.target.nodeType === 1 ? ev.target : ev.target.parentElement;
+      if (type === "dragstart" ? !(at && at.tagName === "IMG") && at && at.closest("a") : at && at.closest(type === "contextmenu" ? "a" : ".mail")) return;
+      ev.preventDefault();
+    });
+  });
   var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
   var ease = function (v) { return 1 - Math.pow(1 - v, 3); };
   var make = function (tag, cls) { var n = document.createElement(tag); n.className = cls; return n; };
@@ -380,7 +391,7 @@ def page(app_id, lang, cards, text, links, script):
     ld = json.dumps(schema, ensure_ascii=False, indent=1).replace("<", "\\u003c")
 
     # A store shows up only once it has a link; with none, the product is simply "coming soon".
-    buttons = "".join(f'<a class="btn" href="{e(href)}" rel="noopener">{label}</a>'
+    buttons = "".join(f'<a class="btn" href="{e(href)}" target="_blank" rel="noopener">{label}</a>'
                       for href, label in ((play, "Google Play"), (ios, "App Store")) if href)
     buttons = buttons or f'<span class="btn off">{u["soon"]}</span>'
 
@@ -406,7 +417,8 @@ def page(app_id, lang, cards, text, links, script):
     arrows = (f'<div class="arrows"><button type="button" data-step="-1" aria-label="{u["prev"]}">←</button>'
               f'<button type="button" data-step="1" aria-label="{u["next"]}">→</button></div>') if tall else ""
 
-    support = f'<a href="mailto:{MAIL}">{e(t["support"])}: {MAIL}</a>'
+    hidden = "".join(f"&#{ord(c)};" for c in MAIL)
+    support = f'<a class="mail" href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;{hidden}">{e(t["support"])}: {hidden}</a>'
     others = "".join(
         f'<li><a href="{path_of(APPS[a][0], lang)}">{icon_of(a, 72)}<span>{e(name_of(a).split(":")[0].split(" – ")[0])}</span></a></li>'
         for a in APPS if a != app_id)

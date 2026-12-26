@@ -36,7 +36,7 @@
       "description": "Mobile apps and games by Takaction.",
       "logo": "https://play-lh.googleusercontent.com/OvPdxmJCWSexl_tgQmnTSdyYLT9wTX6oHIbKTadTt9m3tWle9iJzQ1WpBR8guaLyL7EN=s512",
       "sameAs": ["https://play.google.com/store/apps/dev?id=4733093585231168003"],
-      "email": "takcationsupport@gmail.com"
+      "email": "\u0074\u0061\u006b\u0063\u0061\u0074\u0069\u006f\u006e\u0073\u0075\u0070\u0070\u006f\u0072\u0074\u0040\u0067\u006d\u0061\u0069\u006c\u002e\u0063\u006f\u006d"
     },
     {
       "@type": "MobileApplication",
@@ -257,6 +257,9 @@
     .story #apps .about-app > .app-links { margin: 0; }
     .story #apps .gallery { min-height: 0; overflow: hidden; }
   }
+  body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .mail { -webkit-user-select: text; user-select: text; }
+  img { -webkit-user-drag: none; }
 </style>
 </head>
 <body>
@@ -589,7 +592,7 @@
       <h2 data-i18n="ct_h">Liên hệ</h2>
       <div>
         <p data-i18n="ct_p">Chúng tôi tiếp nhận góp ý và báo lỗi qua email. Vui lòng cho biết tên ứng dụng và kiểu máy để được hỗ trợ nhanh hơn.</p>
-        <p><a class="mail" href="mailto:takcationsupport@gmail.com">takcationsupport@gmail.com</a></p>
+        <p><a class="mail" href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#116;&#97;&#107;&#99;&#97;&#116;&#105;&#111;&#110;&#115;&#117;&#112;&#112;&#111;&#114;&#116;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#116;&#97;&#107;&#99;&#97;&#116;&#105;&#111;&#110;&#115;&#117;&#112;&#112;&#111;&#114;&#116;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a></p>
         <p><a href="https://play.google.com/store/apps/dev?id=4733093585231168003" target="_blank" rel="noopener" data-i18n="ct_b">Xem tất cả ứng dụng trên Google Play</a></p>
         <div class="stores"><a class="btn" data-store="ios.dev" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9s-1.900-.9-3.200-.8c-1.600 0-3.100 1-4 2.400-1.700 3-.4 7.300 1.200 9.700.8 1.200 1.800 2.500 3 2.400 1.200 0 1.700-.8 3.200-.8s1.900.8 3.200.8 2.200-1.200 3-2.300c.9-1.300 1.300-2.700 1.300-2.700s-2.600-1-2.600-4zM14 5.600c.7-.8 1.100-2 1-3.100-1 0-2.200.7-2.900 1.500-.6.7-1.200 1.900-1 3 1.100.1 2.200-.6 2.900-1.400z"/></svg>App Store</a></div>
       </div>
@@ -616,6 +619,14 @@
 
 <script>
 (function () {
+  // Copy deterrent for casual visitors. Links and the support address keep the normal menu.
+  ["contextmenu", "copy", "cut", "dragstart"].forEach(function (type) {
+    document.addEventListener(type, function (ev) {
+      var at = ev.target.nodeType === 1 ? ev.target : ev.target.parentElement;
+      if (type === "dragstart" ? !(at && at.tagName === "IMG") && at && at.closest("a") : at && at.closest(type === "contextmenu" ? "a" : ".mail")) return;
+      ev.preventDefault();
+    });
+  });
   // Store links: paste a URL when that store approves the app; its button turns on by itself.
   // Empty = "Coming soon". Google Play links of released apps are already in the HTML.
   var LINKS = {

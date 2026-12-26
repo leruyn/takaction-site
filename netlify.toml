@@ -29,7 +29,7 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
     # The site uses inline <style>/<script>, Google Fonts and Google Play CDN images.
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://play-lh.googleusercontent.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://play-lh.googleusercontent.com; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'"
 
 # app-ads.txt must be plain text at the domain root. Google's crawler re-reads it, so keep the cache short.
 [[headers]]
@@ -42,6 +42,8 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=86400"
+    # Stops other sites from embedding these images directly.
+    Cross-Origin-Resource-Policy = "same-origin"
 
 [[headers]]
   for = "/privacy/policy.css"

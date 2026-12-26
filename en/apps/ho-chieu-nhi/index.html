@@ -75,6 +75,14 @@
 <script>
 (function () {
   try { var t = localStorage.getItem("tk-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  // Copy deterrent for casual visitors. Links and the support address keep the normal menu.
+  ["contextmenu", "copy", "cut", "dragstart"].forEach(function (type) {
+    document.addEventListener(type, function (ev) {
+      var at = ev.target.nodeType === 1 ? ev.target : ev.target.parentElement;
+      if (type === "dragstart" ? !(at && at.tagName === "IMG") && at && at.closest("a") : at && at.closest(type === "contextmenu" ? "a" : ".mail")) return;
+      ev.preventDefault();
+    });
+  });
   var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
   var ease = function (v) { return 1 - Math.pow(1 - v, 3); };
   var make = function (tag, cls) { var n = document.createElement(tag); n.className = cls; return n; };
@@ -280,7 +288,7 @@
     <h1>Little Passport</h1>
     <p class="tag">Education · Kids 4–8</p>
     <p class="lead">Children explore geography on flights around the world: coloring flags, discovering foods, solving quizzes and collecting passport stamps.</p>
-    <div class="stores"><a class="btn" href="https://play.google.com/store/apps/details?id=vn.hochieunhi.app" rel="noopener">Google Play</a></div>
+    <div class="stores"><a class="btn" href="https://play.google.com/store/apps/details?id=vn.hochieunhi.app" target="_blank" rel="noopener">Google Play</a></div>
   </div>
   <div class="lead-shot gallery shots wide"><img src="/assets/shots/hochieunhi/en/02-globe.webp" alt="Little Passport — screenshots 1" width="960" height="540"></div>
 </div>
@@ -309,7 +317,7 @@
 </main>
 <footer><div class="wrap">
   <a href="/privacy/ho-chieu-nhi/">Privacy policy</a>
-  <a href="mailto:takcationsupport@gmail.com">Support: takcationsupport@gmail.com</a>
+  <a class="mail" href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#116;&#97;&#107;&#99;&#97;&#116;&#105;&#111;&#110;&#115;&#117;&#112;&#112;&#111;&#114;&#116;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">Support: &#116;&#97;&#107;&#99;&#97;&#116;&#105;&#111;&#110;&#115;&#117;&#112;&#112;&#111;&#114;&#116;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a>
   <a href="/">© Takaction · Home</a>
 </div></footer>
 </body>

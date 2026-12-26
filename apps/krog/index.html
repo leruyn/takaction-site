@@ -69,6 +69,14 @@
 <script>
 (function () {
   try { var t = localStorage.getItem("tk-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  // Copy deterrent for casual visitors. Links and the support address keep the normal menu.
+  ["contextmenu", "copy", "cut", "dragstart"].forEach(function (type) {
+    document.addEventListener(type, function (ev) {
+      var at = ev.target.nodeType === 1 ? ev.target : ev.target.parentElement;
+      if (type === "dragstart" ? !(at && at.tagName === "IMG") && at && at.closest("a") : at && at.closest(type === "contextmenu" ? "a" : ".mail")) return;
+      ev.preventDefault();
+    });
+  });
   var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
   var ease = function (v) { return 1 - Math.pow(1 - v, 3); };
   var make = function (tag, cls) { var n = document.createElement(tag); n.className = cls; return n; };
@@ -274,7 +282,7 @@
     <h1>Krog: Caveman Stress Relief</h1>
     <p class="tag">Thư giãn · Xả stress</p>
     <p class="lead">Giải tỏa căng thẳng bằng cách đập đá, vẽ lên vách hang và đọc những câu nói của người tiền sử Krog.</p>
-    <div class="stores"><a class="btn" href="https://play.google.com/store/apps/details?id=com.ruyn.krog" rel="noopener">Google Play</a></div>
+    <div class="stores"><a class="btn" href="https://play.google.com/store/apps/details?id=com.ruyn.krog" target="_blank" rel="noopener">Google Play</a></div>
   </div>
   <div class="lead-shot gallery shots"><img src="https://play-lh.googleusercontent.com/7s4Ey0W8cH7515s21bGwOj5hcTZ2_68L0v-Tnjhxmptb5oJpvFgR6q6RFThHH6zK3ewjmUyHavQyrMZ8enQLMbk=h560" alt="Krog: Caveman Stress Relief — hình ảnh 1" width="315" height="560"></div>
 </div>
@@ -297,7 +305,7 @@
 </main>
 <footer><div class="wrap">
   <a href="/privacy/krog/">Chính sách quyền riêng tư</a>
-  <a href="mailto:takcationsupport@gmail.com">Cần hỗ trợ: takcationsupport@gmail.com</a>
+  <a class="mail" href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#116;&#97;&#107;&#99;&#97;&#116;&#105;&#111;&#110;&#115;&#117;&#112;&#112;&#111;&#114;&#116;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">Cần hỗ trợ: &#116;&#97;&#107;&#99;&#97;&#116;&#105;&#111;&#110;&#115;&#117;&#112;&#112;&#111;&#114;&#116;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a>
   <a href="/">© Takaction · Trang chủ</a>
 </div></footer>
 </body>

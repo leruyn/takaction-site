@@ -413,6 +413,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 """
 
 
+def refs(s):
+    return "".join(f"&#{ord(c)};" for c in s)
+
+
 def e(s):
     return html.escape(s, quote=False)
 
@@ -440,7 +444,7 @@ def block(app, lang):
     o.append(f'<h2>{u["h_keep"]}</h2><p>{e(u["keep"])}</p>')
     o.append(f'<h2>{u["h_sec"]}</h2><p>{e(d.get("sec", u["sec"]))}</p>')
     o.append(f'<h2>{u["h_change"]}</h2><p>{e(u["change"])}</p>')
-    o.append(f'<h2>{u["h_contact"]}</h2><p>{u["contact"]}<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></p>')
+    o.append(f'<h2>{u["h_contact"]}</h2><p>{u["contact"]}<a href="{refs("mailto:" + CONTACT_EMAIL)}">{refs(CONTACT_EMAIL)}</a></p>')
     o.append("</div>")
     return "\n".join(o)
 
@@ -477,7 +481,7 @@ def page(slug, app):
 {block(app, "vi")}
 <p><a href="../../en/apps/{slug}/" lang="en">About {e(app["name"])}</a><a href="../../apps/{slug}/" lang="vi">Giới thiệu {e(app["name"])}</a></p>
 </main>
-<footer><div class="wrap">© <span id="yr"></span> {DEVELOPER} · <a href="{PLAY_DEV}" rel="noopener">Google Play</a></div></footer>
+<footer><div class="wrap">© <span id="yr"></span> {DEVELOPER} · <a href="{PLAY_DEV}" target="_blank" rel="noopener">Google Play</a></div></footer>
 <script>
 (function(){{
   var r=document.documentElement,b=document.getElementById("lang"),back=document.getElementById("back");
