@@ -34,6 +34,7 @@ a.btn.store{transition:transform .2s ease,opacity .2s ease}
 a.btn.store:hover{text-decoration:none;opacity:.92;transform:translateY(-2px)}
 .btn.soon{background:rgba(255,255,255,.1);color:#fff;border:1px dashed rgba(255,255,255,.55);cursor:default}
 .btn.soon:hover{text-decoration:none}
+.btn.web{flex:0 0 100%;max-width:388px;justify-content:center}
 @media (max-width:480px){.btn.store{flex:1 1 140px;min-width:0;gap:8px;padding:8px 10px;justify-content:center}}
 .btn.off{background:none;color:#fff;border:1px solid rgba(255,255,255,.4)}
 .lead-shot{justify-self:center}

@@ -94,6 +94,7 @@ a.btn.store{transition:transform .2s ease,opacity .2s ease}
 a.btn.store:hover{text-decoration:none;opacity:.92;transform:translateY(-2px)}
 .btn.soon{background:rgba(255,255,255,.1);color:#fff;border:1px dashed rgba(255,255,255,.55);cursor:default}
 .btn.soon:hover{text-decoration:none}
+.btn.web{flex:0 0 100%;max-width:388px;justify-content:center}
 @media (max-width:480px){.btn.store{flex:1 1 140px;min-width:0;gap:8px;padding:8px 10px;justify-content:center}}
 .btn.off{background:none;color:#fff;border:1px solid rgba(255,255,255,.4)}
 .lead-shot{justify-self:center}
@@ -440,19 +441,19 @@ def page(app_id, lang, cards, text, links, script):
         })
     ld = json.dumps(schema, ensure_ascii=False, indent=1).replace("<", "\\u003c")
 
-    # A store shows up only once it has a link; with none, the product is simply "coming soon".
+    # Each store shows a download button once it has a link, and "coming soon" until then.
     def store(tag, attrs, icon, small, name, extra=""):
         return (f'<{tag} class="btn store{extra}"{attrs}>{icon}'
                 f'<span class="st"><small>{small}</small><b>{name}</b></span></{tag}>')
 
     buttons = "".join(store("a", f' href="{e(href)}" target="_blank" rel="noopener"', icon, u["store_get"], name)
                       for href, icon, name in ((play, PLAY_ICON, "Google Play"), (ios, APPLE_ICON, "App Store")) if href)
-    if play and not ios:  # out on Android, iOS still to come
-        buttons += store("span", "", APPLE_ICON, u["store_soon"], "App Store", " soon")
+    for href, icon, store_name in ((play, PLAY_ICON, "Google Play"), (ios, APPLE_ICON, "App Store")):
+        if not href:  # not on this store yet
+            buttons += store("span", "", icon, u["store_soon"], store_name, " soon")
     web = links.get("web." + app_id)  # playable in the browser counts as released
-    buttons = buttons or ("" if web else f'<span class="btn off">{u["soon"]}</span>')
     if web:
-        buttons = f'<a class="btn" href="{e(web)}" target="_blank" rel="noopener">{u["web"]}</a>' + buttons
+        buttons = f'<a class="btn web" href="{e(web)}" target="_blank" rel="noopener">{u["web"]}</a>' + buttons
 
     kind = u["art"] if app_id == "smartsight" else u["shots"]
 
