@@ -79,6 +79,7 @@ h1,h2{font-weight:700;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
 .icon.eye{display:grid;place-items:center;background:#5b37e0}
 .icon.eye svg{width:58%;height:58%}
 h1{font-size:clamp(2.1rem,5vw,3.6rem);margin-top:22px}
+h1 .sub{display:block;margin-top:6px;font-size:.45em;font-weight:500;opacity:.8}
 .tag{opacity:.78;margin-top:8px;font-size:.95rem}
 .lead{font-size:1.15rem;max-width:46ch;margin-top:18px}
 .stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
@@ -88,8 +89,8 @@ h1{font-size:clamp(2.1rem,5vw,3.6rem);margin-top:22px}
 .lead-shot{justify-self:center}
 .lead-shot img{border-radius:18px;box-shadow:0 40px 70px -35px rgba(0,0,0,.75);height:auto;width:auto;max-height:560px}
 .lead-shot.wide img{max-height:none;width:100%}
-@media (min-width:761px){.intro:has(video){grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
-.lead-shot video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;background:#000;box-shadow:0 40px 70px -35px rgba(0,0,0,.75)}
+.lead-shot.wide video{width:100%;max-height:none}
+.lead-shot video{display:block;width:auto;height:auto;max-width:100%;max-height:min(660px,100vh - 130px);border-radius:22px;background:#000;box-shadow:0 40px 70px -35px rgba(0,0,0,.75)}
 h2{font-size:clamp(1.4rem,2.6vw,2rem)}
 section{padding-top:72px}
 .feats{list-style:none;padding:0;margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;border-top:1px solid var(--ink);counter-reset:f}
@@ -113,8 +114,32 @@ footer{margin-top:80px;padding-block:20px 48px;border-top:1px solid var(--line);
 footer .wrap{display:flex;flex-wrap:wrap;gap:0 24px}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}
-@media (max-width:760px){.intro{grid-template-columns:minmax(0,1fr);gap:36px;padding-bottom:48px}.lead-shot img{max-height:440px}.feats,.landscape{grid-template-columns:minmax(0,1fr)}.rail img{height:420px}.more{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:760px){.intro{grid-template-columns:minmax(0,1fr);gap:36px;padding-bottom:48px}.lead-shot img{max-height:440px}.lead-shot:not(.wide) video{max-height:min(560px,100vh - 100px)}.feats,.landscape{grid-template-columns:minmax(0,1fr)}.rail img{height:420px}.more{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .lead-shot{position:relative}
+@media (min-width:901px){
+.intro.stage{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:32px;padding-block:8px 40px}
+.stage .copy{width:100%;display:grid;grid-template-columns:88px minmax(0,5fr) minmax(0,6fr);column-gap:24px;align-items:center}
+.stage .copy>.icon{grid-area:1/1/3/2;width:88px;height:88px}
+.stage h1{grid-area:1/2;margin:0;align-self:end;font-size:2.6rem}
+.stage .tag{grid-area:2/2;align-self:start;margin-top:4px}
+.stage .lead{grid-area:1/3;margin:0;font-size:1.02rem}
+.stage .stores{grid-area:2/3;margin-top:14px}
+.stage .btn{min-height:46px;padding-block:8px}
+.stage .lead-shot{width:min(100%,max(560px,(100vh - 310px)*16/9))}
+.stage .lead-shot video{width:100%;max-height:none}
+}
+@media (max-width:760px){
+.intro{padding-top:8px;align-content:start}
+.story .hero .intro{gap:24px}
+.copy{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:14px;align-items:center}
+.copy>*{grid-column:1/-1}
+.copy>.icon{grid-area:1/1/3/2;width:64px;height:64px;border-radius:15px}
+.copy>h1{grid-area:1/2;margin:0;font-size:1.7rem}
+.copy>.tag{grid-area:2/2;margin-top:2px}
+.copy>.lead{font-size:1rem;margin-top:16px}
+.copy>.stores{margin-top:18px}
+.copy .btn{min-height:46px;padding-block:8px}
+}
 .mark,.fx{display:none}
 .feats,.rail,.landscape,.more{position:relative}
 .story .hero{position:sticky;top:0;z-index:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
@@ -160,16 +185,6 @@ SCRIPT = """<script>
 __PROPS__
     // Scenes for the products the home page only shows as cards.
     var extra = {
-      inkclash: function (fx) {
-        var list = [];
-        for (var i = 0; i < 9; i++) { var n = make("div", "slash"); fx.appendChild(n); list.push(n); }
-        return function (p, w, h) {
-          list.forEach(function (n, i) {
-            var u = (i * .618 + p * (.8 + (i % 3) * .5)) % 1;
-            n.style.transform = "translate(" + (w * (u * 1.5 - .35)) + "px," + (h * ((i * .29) % 1)) + "px) rotate(-18deg) scaleX(" + (.4 + (i % 4) * .3) + ")";
-          });
-        };
-      },
       meltup: function (fx) {
         var list = [];
         for (var i = 0; i < 28; i++) { var n = make("div", "drop"); fx.appendChild(n); list.push(n); }
@@ -319,14 +334,15 @@ def card(source, app_id):
     return {
         "icon": icon.group(1) if icon else None,
         "play": play.group(1) if play else None,
-        "name": re.sub(r"\s*<small>(.*?)</small>", r": \1", name),
+        "name": re.sub(r"\s*<small>(.*?)</small>", r": \1", re.sub(r"</?a\b[^>]*>", "", name)),
         "shots": shots,
         "wide": 'class="shots wide"' in block,
     }
 
 
 # Intro videos shown in place of the hero screenshot, one file per language.
-VIDEOS = {"inkclash": "/assets/video/ink-clash-{lang}"}
+VIDEOS = {"inkclash": ("/assets/video/ink-clash-v2-{lang}", 1280, 720),
+          "meltup": ("/assets/video/melt-up-{lang}", 720, 1280)}
 
 
 def store_links(source):
@@ -339,8 +355,7 @@ def shared_effects(source):
     """The per-app scroll effects live in index.html; the detail pages reuse that code."""
     js = source[source.index("  var span = function (v, a, b)"):source.index("  var scenes = panels.map")]
     css = source[source.index("  .story .mark {"):source.index("  .story .rail { display: flex;")]
-    css += """.slash { width: 260px; height: 5px; border-radius: 50%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.75)); }
-.drop { width: 12px; height: 12px; border-radius: 0 50% 50% 50%; background: #a8e4ff; }
+    css += """.drop { width: 12px; height: 12px; border-radius: 0 50% 50% 50%; background: #a8e4ff; }
 .ring { width: 200px; height: 200px; border-radius: 50%; border: 2px solid #fff; }"""
     return js.rstrip(), css.rstrip()
 
@@ -414,8 +429,8 @@ def page(app_id, lang, cards, text, links, script):
     # A store shows up only once it has a link; with none, the product is simply "coming soon".
     buttons = "".join(f'<a class="btn" href="{e(href)}" target="_blank" rel="noopener">{label}</a>'
                       for href, label in ((play, "Google Play"), (ios, "App Store")) if href)
-    buttons = buttons or f'<span class="btn off">{u["soon"]}</span>'
-    web = links.get("web." + app_id)  # playable in the browser, not a store release
+    web = links.get("web." + app_id)  # playable in the browser counts as released
+    buttons = buttons or ("" if web else f'<span class="btn off">{u["soon"]}</span>')
     if web:
         buttons = f'<a class="btn" href="{e(web)}" target="_blank" rel="noopener">{u["web"]}</a>' + buttons
 
@@ -432,10 +447,11 @@ def page(app_id, lang, cards, text, links, script):
     first_src, first_size = shots[0]
     hero_shot = img(1, first_src, first_size, lazy=False)
 
-    video = VIDEOS.get(app_id, "").replace("{lang}", lang)
+    video, video_w, video_h = VIDEOS.get(app_id, ("", 0, 0))
+    video = video.replace("{lang}", lang)
     if video:  # muted, so it may start by itself; the controls let the visitor turn sound on
         hero_media = (f'<video controls muted loop playsinline preload="metadata" controlslist="nodownload" '
-                      f'width="1280" height="720" poster="{video}.jpg" aria-label="{e(name)} — {u["video"]}">'
+                      f'width="{video_w}" height="{video_h}" poster="{video}.jpg" aria-label="{e(name)} — {u["video"]}">'
                       f'<source src="{video}.mp4" type="video/mp4"></video>')
     else:
         hero_media = hero_shot
@@ -455,6 +471,9 @@ def page(app_id, lang, cards, text, links, script):
         f'<li><a href="{path_of(APPS[a][0], lang)}">{icon_of(a, 72)}<span>{e(name_of(a).split(":")[0].split(" – ")[0])}</span></a></li>'
         for a in APPS if a != app_id)
     other_lang = "en" if lang == "vi" else "vi"
+    short, _, rest = name.replace(" – ", ": ").partition(": ")
+    heading = e(short) + (f' <span class="sub">{e(rest)}</span>' if rest else "")
+    stage = " stage" if video and video_w > video_h else ""  # landscape video gets the full width
     c1, c2 = COLOURS[app_id]
 
     return f"""<!doctype html>
@@ -492,15 +511,15 @@ def page(app_id, lang, cards, text, links, script):
   <a href="/#apps">← {u["all"]}</a>
   <a href="{path_of(slug, other_lang)}" hreflang="{other_lang}" lang="{other_lang}">{u["switch"]}</a>
 </header>
-<div class="wrap intro">
+<div class="wrap intro{stage}">
   <div class="copy">
     {icon_of(app_id, 96)}
-    <h1>{e(name)}</h1>
+    <h1>{heading}</h1>
     <p class="tag">{e(t[f"{prefix}_tag"])}</p>
     <p class="lead">{e(desc)}</p>
     <div class="stores">{buttons}</div>
   </div>
-  <div class="lead-shot gallery shots{" wide" if video or is_wide(first_size) else ""}">{hero_media}</div>
+  <div class="lead-shot gallery shots{" wide" if (video_w > video_h if video else is_wide(first_size)) else ""}">{hero_media}</div>
 </div>
 </div>
 <main class="wrap" style="--c1:{c1};--c2:{c2}">

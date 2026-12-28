@@ -115,6 +115,16 @@
         });
       };
     },
+    inkclash: function (fx) {
+      var list = [];
+      for (var i = 0; i < 9; i++) { var n = make("div", "slash"); fx.appendChild(n); list.push(n); }
+      return function (p, w, h) {
+        list.forEach(function (n, i) {
+          var u = (i * .618 + p * (.8 + (i % 3) * .5)) % 1;
+          n.style.transform = "translate(" + (w * (u * 1.5 - .35)) + "px," + (h * ((i * .29) % 1)) + "px) rotate(-18deg) scaleX(" + (.4 + (i % 4) * .3) + ")";
+        });
+      };
+    },
     krog: function (fx) {
       var list = [];
       for (var i = 0; i < 40; i++) { var e = make("div", "ember"); fx.appendChild(e); list.push(e); }
@@ -129,16 +139,6 @@
   };
     // Scenes for the products the home page only shows as cards.
     var extra = {
-      inkclash: function (fx) {
-        var list = [];
-        for (var i = 0; i < 9; i++) { var n = make("div", "slash"); fx.appendChild(n); list.push(n); }
-        return function (p, w, h) {
-          list.forEach(function (n, i) {
-            var u = (i * .618 + p * (.8 + (i % 3) * .5)) % 1;
-            n.style.transform = "translate(" + (w * (u * 1.5 - .35)) + "px," + (h * ((i * .29) % 1)) + "px) rotate(-18deg) scaleX(" + (.4 + (i % 4) * .3) + ")";
-          });
-        };
-      },
       meltup: function (fx) {
         var list = [];
         for (var i = 0; i < 28; i++) { var n = make("div", "drop"); fx.appendChild(n); list.push(n); }
@@ -269,15 +269,15 @@
   <a href="/#apps">← All products</a>
   <a href="/apps/ink-clash/" hreflang="vi" lang="vi">Tiếng Việt</a>
 </header>
-<div class="wrap intro">
+<div class="wrap intro stage">
   <div class="copy">
     <img class="icon" src="/assets/ink-clash.png" alt="" width="96" height="96">
     <h1>Ink Clash</h1>
     <p class="tag">Game · Fighting</p>
     <p class="lead">An ink-style fighting game with punches, kicks, guards and special skills. Play against the CPU or a friend.</p>
-    <div class="stores"><a class="btn" href="https://ink-clash.leruyn.workers.dev/" target="_blank" rel="noopener">Play in browser</a><span class="btn off">Coming soon</span></div>
+    <div class="stores"><a class="btn" href="https://ink-clash.leruyn.workers.dev/" target="_blank" rel="noopener">Play in browser</a></div>
   </div>
-  <div class="lead-shot gallery shots wide"><video controls muted loop playsinline preload="metadata" controlslist="nodownload" width="1280" height="720" poster="/assets/video/ink-clash-en.jpg" aria-label="Ink Clash — intro video"><source src="/assets/video/ink-clash-en.mp4" type="video/mp4"></video></div>
+  <div class="lead-shot gallery shots wide"><video controls muted loop playsinline preload="metadata" controlslist="nodownload" width="1280" height="720" poster="/assets/video/ink-clash-v2-en.jpg" aria-label="Ink Clash — intro video"><source src="/assets/video/ink-clash-v2-en.mp4" type="video/mp4"></video></div>
 </div>
 </div>
 <main class="wrap" style="--c1:#22070a;--c2:#8f2228">

@@ -138,6 +138,16 @@
         });
       };
     },
+    inkclash: function (fx) {
+      var list = [];
+      for (var i = 0; i < 9; i++) { var n = make("div", "slash"); fx.appendChild(n); list.push(n); }
+      return function (p, w, h) {
+        list.forEach(function (n, i) {
+          var u = (i * .618 + p * (.8 + (i % 3) * .5)) % 1;
+          n.style.transform = "translate(" + (w * (u * 1.5 - .35)) + "px," + (h * ((i * .29) % 1)) + "px) rotate(-18deg) scaleX(" + (.4 + (i % 4) * .3) + ")";
+        });
+      };
+    },
     krog: function (fx) {
       var list = [];
       for (var i = 0; i < 40; i++) { var e = make("div", "ember"); fx.appendChild(e); list.push(e); }
@@ -152,16 +162,6 @@
   };
     // Scenes for the products the home page only shows as cards.
     var extra = {
-      inkclash: function (fx) {
-        var list = [];
-        for (var i = 0; i < 9; i++) { var n = make("div", "slash"); fx.appendChild(n); list.push(n); }
-        return function (p, w, h) {
-          list.forEach(function (n, i) {
-            var u = (i * .618 + p * (.8 + (i % 3) * .5)) % 1;
-            n.style.transform = "translate(" + (w * (u * 1.5 - .35)) + "px," + (h * ((i * .29) % 1)) + "px) rotate(-18deg) scaleX(" + (.4 + (i % 4) * .3) + ")";
-          });
-        };
-      },
       meltup: function (fx) {
         var list = [];
         for (var i = 0; i < 28; i++) { var n = make("div", "drop"); fx.appendChild(n); list.push(n); }
@@ -295,7 +295,7 @@
 <div class="wrap intro">
   <div class="copy">
     <img class="icon" src="https://play-lh.googleusercontent.com/efFogaojQLZTU2l4gcl7fK_J6Oy2XItsgWCTWgjhVXs4RflQm3CX4ubGd8LuAC4BnmoQbB7SofJMRZ0SnJJd=s256" alt="" width="96" height="96">
-    <h1>Number Garden: Math for Kids</h1>
+    <h1>Number Garden <span class="sub">Math for Kids</span></h1>
     <p class="tag">Giáo dục · Trẻ em 5+</p>
     <p class="lead">Giúp bé từ 5 tuổi làm quen với đếm, cộng và trừ qua ô chữ toán học. Không quảng cáo.</p>
     <div class="stores"><a class="btn" href="https://play.google.com/store/apps/details?id=com.leruyn.vuonso" target="_blank" rel="noopener">Google Play</a></div>

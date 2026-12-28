@@ -150,8 +150,14 @@
   .btn svg { width: 16px; height: 16px; }
   .btn.solid { background: var(--ink); color: var(--bg); }
   .btn:hover { text-decoration: underline; }
-  .app-links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 8px; font-size: .9rem; }
+  .app-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 8px; font-size: .9rem; }
   .app-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .app-links a[data-app] { padding: 0 20px; min-height: 48px; border: 1px solid; border-radius: 8px; font-size: 1rem; font-weight: 500; text-decoration: none; }
+  .app-links a[data-app]::after { content: "→"; margin-left: 8px; }
+  .app-links a[data-app]:hover { text-decoration: underline; }
+  h3 a { color: inherit; text-decoration: none; }
+  h3 a::after { content: " →"; font-weight: 400; opacity: .6; }
+  h3 a:hover { text-decoration: underline; }
 
   .gallery { min-width: 0; }
   .shots { display: flex; align-items: flex-start; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
@@ -207,6 +213,7 @@
   .story #hochieunhi { --c1: #07285a; --c2: #1d6fc4; }
   .story #numbergarden { --c1: #06281a; --c2: #1d7446; }
   .story #krog { --c1: #0b0603; --c2: #5a300b; }
+  .story #inkclash { --c1: #22070a; --c2: #8f2228; }
   .story #apps .pin .btn.solid { background: #fff; border-color: #fff; color: #111; }
   .story #apps .pin :focus-visible { outline-color: #fff; }
   .story #apps .about-app, .story #apps .gallery { position: relative; z-index: 2; }
@@ -222,6 +229,7 @@
   .ember { width: 6px; height: 6px; border-radius: 50%; background: #ffb341; box-shadow: 0 0 12px 3px rgba(255,140,30,.8); }
   .scan { z-index: 4; height: 3px; border-radius: 2px; background: #7dffd9; box-shadow: 0 0 18px 6px rgba(80,255,200,.55); }
 
+  .story .slash { width: 260px; height: 5px; border-radius: 50%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.75)); }
   .story .rail { display: flex; flex-direction: column; gap: 4px; position: fixed; right: 12px; top: 50%; translate: 0 -50%; z-index: 4; padding: 6px; border-radius: 16px; background: color-mix(in srgb, var(--bg) 88%, transparent); border: 1px solid var(--line); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
   .story .rail.show { opacity: 1; visibility: visible; background: rgba(0,0,0,.34); border-color: rgba(255,255,255,.16); }
   .rail a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 11px; }
@@ -229,7 +237,7 @@
   .rail a[aria-current] .ic { opacity: 1; scale: 1.25; }
   @media (max-width: 1239px) { .story .rail { display: none; } }
 
-  .story #soon .track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
+  .story #soon .track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
   .story #soon .entry { display: block; padding: 0; border: 0; will-change: transform; }
   .story #soon .pin { display: flex; flex-direction: column; gap: 18px; }
   .story #soon .gallery { order: -1; height: 420px; padding: 20px; border-radius: 22px; background: var(--soft); }
@@ -281,17 +289,17 @@
   <div class="hero wrap">
     <div class="intro">
       <h1 data-i18n="h1">Ứng dụng và trò chơi di động của Takaction.</h1>
-      <p data-i18n="lead">5 ứng dụng đã phát hành trên Google Play, 3 sản phẩm đang hoàn thiện.</p>
+      <p data-i18n="lead">6 sản phẩm đã phát hành, 2 sản phẩm đang hoàn thiện.</p>
     </div>
     <ul class="index" aria-label="Danh sách">
-      <li><a href="#cubesnap"><img class="ic" alt="" src="https://play-lh.googleusercontent.com/lTiqbnicWCLmoQe8ysFGA5iKYje95dNi24FUyRQKBpumkAUPPanMRlsP-Hi38fJR5f1R8d-HChP2eJJidkR9i5g=s256"><span>CubeSnap</span></a></li>
-      <li><a href="#paperly"><img class="ic" alt="" src="assets/paperly.png"><span>Paperly</span></a></li>
-      <li><a href="#hochieunhi"><img class="ic" alt="" src="assets/ho-chieu-nhi.png"><span data-i18n="hcn_name">Hộ Chiếu Nhí</span></a></li>
-      <li><a href="#numbergarden"><img class="ic" alt="" src="https://play-lh.googleusercontent.com/efFogaojQLZTU2l4gcl7fK_J6Oy2XItsgWCTWgjhVXs4RflQm3CX4ubGd8LuAC4BnmoQbB7SofJMRZ0SnJJd=s256"><span>Number Garden</span></a></li>
-      <li><a href="#krog"><img class="ic" alt="" src="https://play-lh.googleusercontent.com/vMjdjoHlemN3kQSCp13_SDLQ7jFMx2CPdaeStYVXHySU-NFSlIuxtX2i_4VjFrzdVbjKvTjVy-yrIxrZKBv9=s256"><span>Krog</span></a></li>
-      <li><a href="#inkclash"><img class="ic" alt="" width="96" height="96" src="assets/ink-clash.png"><span>Ink Clash</span></a></li>
-      <li><a href="#meltup"><img class="ic" alt="" src="assets/melt-up.png"><span>Melt Up!</span></a></li>
-      <li><a href="#smartsight"><span class="ic icon-ss" aria-hidden="true"><svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 24s7.5-13 21-13 21 13 21 13-7.5 13-21 13S3 24 3 24z"/><circle cx="24" cy="24" r="6.5"/></svg></span><span>Smart Sight Assistant</span></a></li>
+      <li><a href="apps/cubesnap/" data-app="cubesnap"><img class="ic" alt="" src="https://play-lh.googleusercontent.com/lTiqbnicWCLmoQe8ysFGA5iKYje95dNi24FUyRQKBpumkAUPPanMRlsP-Hi38fJR5f1R8d-HChP2eJJidkR9i5g=s256"><span>CubeSnap</span></a></li>
+      <li><a href="apps/paperly/" data-app="paperly"><img class="ic" alt="" src="assets/paperly.png"><span>Paperly</span></a></li>
+      <li><a href="apps/ho-chieu-nhi/" data-app="ho-chieu-nhi"><img class="ic" alt="" src="assets/ho-chieu-nhi.png"><span data-i18n="hcn_name">Hộ Chiếu Nhí</span></a></li>
+      <li><a href="apps/number-garden/" data-app="number-garden"><img class="ic" alt="" src="https://play-lh.googleusercontent.com/efFogaojQLZTU2l4gcl7fK_J6Oy2XItsgWCTWgjhVXs4RflQm3CX4ubGd8LuAC4BnmoQbB7SofJMRZ0SnJJd=s256"><span>Number Garden</span></a></li>
+      <li><a href="apps/krog/" data-app="krog"><img class="ic" alt="" src="https://play-lh.googleusercontent.com/vMjdjoHlemN3kQSCp13_SDLQ7jFMx2CPdaeStYVXHySU-NFSlIuxtX2i_4VjFrzdVbjKvTjVy-yrIxrZKBv9=s256"><span>Krog</span></a></li>
+      <li><a href="apps/ink-clash/" data-app="ink-clash"><img class="ic" alt="" width="96" height="96" src="assets/ink-clash.png"><span>Ink Clash</span></a></li>
+      <li><a href="apps/melt-up/" data-app="melt-up"><img class="ic" alt="" src="assets/melt-up.png"><span>Melt Up!</span></a></li>
+      <li><a href="apps/smart-sight/" data-app="smart-sight"><span class="ic icon-ss" aria-hidden="true"><svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 24s7.5-13 21-13 21 13 21 13-7.5 13-21 13S3 24 3 24z"/><circle cx="24" cy="24" r="6.5"/></svg></span><span>Smart Sight Assistant</span></a></li>
     </ul>
   </div>
 
@@ -302,7 +310,7 @@
         <div class="pin">
         <div class="about-app">
           <img class="icon" alt="CubeSnap icon" loading="lazy" src="https://play-lh.googleusercontent.com/lTiqbnicWCLmoQe8ysFGA5iKYje95dNi24FUyRQKBpumkAUPPanMRlsP-Hi38fJR5f1R8d-HChP2eJJidkR9i5g=s256">
-          <h3>CubeSnap: Rubik Solver 3D</h3>
+          <h3><a href="apps/cubesnap/" data-app="cubesnap">CubeSnap: Rubik Solver 3D</a></h3>
           <p class="tag" data-i18n="cube_tag">Puzzle · AI · 3D</p>
           <p data-i18n="cube_d">Quét khối Rubik bằng camera và giải từng bước với hướng dẫn 3D cùng AI Coach.</p>
           <ul>
@@ -333,7 +341,7 @@
         <div class="pin">
         <div class="about-app">
           <img class="icon" alt="Paperly icon" loading="lazy" src="assets/paperly.png">
-          <h3>Paperly <small>PDF Document Scanner</small></h3>
+          <h3><a href="apps/paperly/" data-app="paperly">Paperly <small>PDF Document Scanner</small></a></h3>
           <p class="tag" data-i18n="pp_tag">Tiện ích · Tài liệu</p>
           <p data-i18n="pp_d">Số hóa giấy tờ thành tệp PDF rõ nét: tự nhận viền, làm phẳng trang, lọc sạch nền, ký tên và đặt mật khẩu. Toàn bộ xử lý trên thiết bị.</p>
           <ul>
@@ -369,7 +377,7 @@
         <div class="pin">
         <div class="about-app">
           <img class="icon" alt="Hộ Chiếu Nhí icon" loading="lazy" src="assets/ho-chieu-nhi.png">
-          <h3><span data-i18n="hcn_name">Hộ Chiếu Nhí</span> <small data-i18n="hcn_alt">Little Passport</small></h3>
+          <h3><a href="apps/ho-chieu-nhi/" data-app="ho-chieu-nhi"><span data-i18n="hcn_name">Hộ Chiếu Nhí</span> <small data-i18n="hcn_alt">Little Passport</small></a></h3>
           <p class="tag" data-i18n="hcn_tag">Giáo dục · Trẻ em 4–8</p>
           <p data-i18n="hcn_d">Bé khám phá địa lý qua những chuyến bay vòng quanh thế giới: tô quốc kỳ, nhận biết món ăn, giải đố và sưu tầm con dấu hộ chiếu.</p>
           <ul>
@@ -406,7 +414,7 @@
         <div class="pin">
         <div class="about-app">
           <img class="icon" alt="Number Garden icon" loading="lazy" src="https://play-lh.googleusercontent.com/efFogaojQLZTU2l4gcl7fK_J6Oy2XItsgWCTWgjhVXs4RflQm3CX4ubGd8LuAC4BnmoQbB7SofJMRZ0SnJJd=s256">
-          <h3>Number Garden: Math for Kids</h3>
+          <h3><a href="apps/number-garden/" data-app="number-garden">Number Garden: Math for Kids</a></h3>
           <p class="tag" data-i18n="ng_tag">Giáo dục · Trẻ em 5+</p>
           <p data-i18n="ng_d">Giúp bé từ 5 tuổi làm quen với đếm, cộng và trừ qua ô chữ toán học. Không quảng cáo.</p>
           <ul>
@@ -438,7 +446,7 @@
         <div class="pin">
         <div class="about-app">
           <img class="icon" alt="Krog icon" loading="lazy" src="https://play-lh.googleusercontent.com/vMjdjoHlemN3kQSCp13_SDLQ7jFMx2CPdaeStYVXHySU-NFSlIuxtX2i_4VjFrzdVbjKvTjVy-yrIxrZKBv9=s256">
-          <h3>Krog: Caveman Stress Relief</h3>
+          <h3><a href="apps/krog/" data-app="krog">Krog: Caveman Stress Relief</a></h3>
           <p class="tag" data-i18n="kg_tag">Thư giãn · Xả stress</p>
           <p data-i18n="kg_d">Giải tỏa căng thẳng bằng cách đập đá, vẽ lên vách hang và đọc những câu nói của người tiền sử Krog.</p>
           <ul>
@@ -465,18 +473,11 @@
         </div>
         </div>
       </article>
-    </div>
-  </section>
-
-  <section id="soon">
-    <div class="wrap stick">
-      <h2 class="group" data-i18n="soon_h">Sắp ra mắt</h2>
-      <div class="track">
       <article class="entry" id="inkclash">
         <div class="pin">
         <div class="about-app">
           <img class="icon" alt="Ink Clash icon" width="96" height="96" loading="lazy" src="assets/ink-clash.png">
-          <h3>Ink Clash</h3>
+          <h3><a href="apps/ink-clash/" data-app="ink-clash">Ink Clash</a></h3>
           <p class="tag" data-i18n="ink_tag">Game · Đối kháng</p>
           <p data-i18n="ink_d">Game đối kháng phong cách nét mực với đấm, đá, đỡ đòn và tuyệt chiêu. Đấu với máy hoặc với bạn bè.</p>
           <ul>
@@ -507,11 +508,18 @@
         </div>
         </div>
       </article>
+    </div>
+  </section>
+
+  <section id="soon">
+    <div class="wrap stick">
+      <h2 class="group" data-i18n="soon_h">Sắp ra mắt</h2>
+      <div class="track">
       <article class="entry" id="meltup">
         <div class="pin">
         <div class="about-app">
           <img class="icon" alt="Melt Up! icon" loading="lazy" src="assets/melt-up.png">
-          <h3>Melt Up! – Ice Cube Climber</h3>
+          <h3><a href="apps/melt-up/" data-app="melt-up">Melt Up! – Ice Cube Climber</a></h3>
           <p class="tag" data-i18n="mu_tag">Game · Arcade</p>
           <p data-i18n="mu_d">Trò chơi leo cao điều khiển bằng một ngón tay: búng viên đá từ sàn bếp nóng lên đến ngăn đá trước khi tan chảy. Chơi được ngoại tuyến.</p>
           <ul>
@@ -545,7 +553,7 @@
         <div class="pin">
         <div class="about-app">
           <span class="icon icon-ss" aria-hidden="true"><svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 24s7.5-13 21-13 21 13 21 13-7.5 13-21 13S3 24 3 24z"/><circle cx="24" cy="24" r="6.5"/></svg></span>
-          <h3>Smart Sight Assistant</h3>
+          <h3><a href="apps/smart-sight/" data-app="smart-sight">Smart Sight Assistant</a></h3>
           <p class="tag" data-i18n="ss_tag">Hỗ trợ thị lực · Người lớn tuổi</p>
           <p data-i18n="ss_d">Quét nhãn sản phẩm và nghe đọc hạn dùng, hướng dẫn, chất gây dị ứng. Thiết kế dành cho người thị lực kém.</p>
           <ul>
@@ -655,7 +663,7 @@
   var T = {
     vi: {
       hcn_name: "Hộ Chiếu Nhí", hcn_alt: "Little Passport",
-      h1: "Ứng dụng và trò chơi di động của Takaction.", lead: "5 ứng dụng đã phát hành trên Google Play, 3 sản phẩm đang hoàn thiện.", list_h: "Sản phẩm", live_h: "Đã phát hành", soon_h: "Sắp ra mắt", about_h: "Về Takaction", about_1: "Takaction đảm nhận trọn quy trình: thiết kế, lập trình, kiểm thử và phát hành. Công nghệ được chọn theo yêu cầu của từng sản phẩm, gồm Kotlin và Jetpack Compose, React Native, Godot hoặc ứng dụng web đóng gói bằng Capacitor.", about_2: "Mỗi ứng dụng có chính sách quyền riêng tư riêng, nêu rõ việc hiển thị quảng cáo, dữ liệu được thu thập và các quyền truy cập cần thiết.", ct_h: "Liên hệ", ct_p: "Chúng tôi tiếp nhận góp ý và báo lỗi qua email. Vui lòng cho biết tên ứng dụng và kiểu máy để được hỗ trợ nhanh hơn.", ct_b: "Xem tất cả ứng dụng trên Google Play", lang_btn: "English",
+      h1: "Ứng dụng và trò chơi di động của Takaction.", lead: "6 sản phẩm đã phát hành, 2 sản phẩm đang hoàn thiện.", list_h: "Sản phẩm", live_h: "Đã phát hành", soon_h: "Sắp ra mắt", about_h: "Về Takaction", about_1: "Takaction đảm nhận trọn quy trình: thiết kế, lập trình, kiểm thử và phát hành. Công nghệ được chọn theo yêu cầu của từng sản phẩm, gồm Kotlin và Jetpack Compose, React Native, Godot hoặc ứng dụng web đóng gói bằng Capacitor.", about_2: "Mỗi ứng dụng có chính sách quyền riêng tư riêng, nêu rõ việc hiển thị quảng cáo, dữ liệu được thu thập và các quyền truy cập cần thiết.", ct_h: "Liên hệ", ct_p: "Chúng tôi tiếp nhận góp ý và báo lỗi qua email. Vui lòng cho biết tên ứng dụng và kiểu máy để được hỗ trợ nhanh hơn.", ct_b: "Xem tất cả ứng dụng trên Google Play", lang_btn: "English",
       nav_apps: "Ứng dụng", nav_about: "Giới thiệu", nav_contact: "Liên hệ", prev: "Ảnh trước", next: "Ảnh sau", skip: "Tới nội dung chính", theme: "Đổi giao diện sáng, tối", lang_label: "Switch to English", 
       new: "Mới", ink_tag: "Game · Đối kháng", ink_d: "Game đối kháng phong cách nét mực với đấm, đá, đỡ đòn và tuyệt chiêu. Đấu với máy hoặc với bạn bè.", ink_f1: "Đa dạng đấu sĩ và sân đấu", ink_f2: "Tung chiêu bằng nút Mực (chạm hoặc vuốt nét), đỡ đúng nhịp để phản đòn", ink_f3: "Đấu với máy, luyện tập hoặc đấu bạn bè qua mã phòng", ink_f4: "Tiếng Việt và English", support: "Cần hỗ trợ",
       get: "Tải trên Google Play", play_web: "Chơi trên web",
@@ -689,7 +697,7 @@
     },
     en: {
       hcn_name: "Little Passport", hcn_alt: "Hộ Chiếu Nhí",
-      h1: "Mobile apps and games by Takaction.", lead: "Five apps are available on Google Play, with three more in development.", list_h: "Products", live_h: "Available now", soon_h: "Coming soon", about_h: "About Takaction", about_1: "Takaction handles the full cycle: design, development, testing and release. Technology is chosen to suit each product, including Kotlin and Jetpack Compose, React Native, Godot, and web apps packaged with Capacitor.", about_2: "Each app has its own privacy policy, which sets out its advertising, the data it collects and the permissions it requires.", ct_h: "Contact", ct_p: "We welcome feedback and bug reports by email. Please include the app name and your device model so we can help sooner.", ct_b: "View all apps on Google Play", lang_btn: "Tiếng Việt",
+      h1: "Mobile apps and games by Takaction.", lead: "Six products are available, with two more in development.", list_h: "Products", live_h: "Available now", soon_h: "Coming soon", about_h: "About Takaction", about_1: "Takaction handles the full cycle: design, development, testing and release. Technology is chosen to suit each product, including Kotlin and Jetpack Compose, React Native, Godot, and web apps packaged with Capacitor.", about_2: "Each app has its own privacy policy, which sets out its advertising, the data it collects and the permissions it requires.", ct_h: "Contact", ct_p: "We welcome feedback and bug reports by email. Please include the app name and your device model so we can help sooner.", ct_b: "View all apps on Google Play", lang_btn: "Tiếng Việt",
       nav_apps: "Apps", nav_about: "About", nav_contact: "Contact", prev: "Previous screenshot", next: "Next screenshot", skip: "Skip to content", theme: "Toggle light and dark", lang_label: "Chuyển sang tiếng Việt", 
       new: "New", ink_tag: "Game · Fighting", ink_d: "An ink-style fighting game with punches, kicks, guards and special skills. Play against the CPU or a friend.", ink_f1: "A range of fighters and arenas", ink_f2: "Trigger skills with the Ink button (tap or swipe) and time your guard to counter", ink_f3: "Versus CPU, training, and friend matches by room code", ink_f4: "Vietnamese and English", support: "Support",
       get: "Get it on Google Play", play_web: "Play in browser",
@@ -781,16 +789,16 @@
   var story = false, queued = false, smooth = new Map(), moving = false;
 
   function make(tag, cls) { var el = document.createElement(tag); el.className = cls; return el; }
-  function iconLink(li) {
+  function iconLink(li, i) {
     var link = li.querySelector("a"), a = document.createElement("a"), ic = link.querySelector(".ic").cloneNode(true);
     ic.removeAttribute("loading");
-    a.href = link.getAttribute("href"); a.setAttribute("aria-label", link.textContent.trim()); a.appendChild(ic);
+    a.href = "#" + panels[i].id; a.setAttribute("aria-label", link.textContent.trim()); a.appendChild(ic);
     return a;
   }
   var rail = make("nav", "rail");
   rail.setAttribute("aria-label", "Apps");
   document.querySelectorAll(".index li").forEach(function (li, i) {
-    if (i < panels.length) rail.appendChild(iconLink(li));
+    if (i < panels.length) rail.appendChild(iconLink(li, i));
   });
   document.body.appendChild(rail);
 
@@ -911,6 +919,16 @@
         });
       };
     },
+    inkclash: function (fx) {
+      var list = [];
+      for (var i = 0; i < 9; i++) { var n = make("div", "slash"); fx.appendChild(n); list.push(n); }
+      return function (p, w, h) {
+        list.forEach(function (n, i) {
+          var u = (i * .618 + p * (.8 + (i % 3) * .5)) % 1;
+          n.style.transform = "translate(" + (w * (u * 1.5 - .35)) + "px," + (h * ((i * .29) % 1)) + "px) rotate(-18deg) scaleX(" + (.4 + (i % 4) * .3) + ")";
+        });
+      };
+    },
     krog: function (fx) {
       var list = [];
       for (var i = 0; i < 40; i++) { var e = make("div", "ember"); fx.appendChild(e); list.push(e); }
@@ -925,7 +943,7 @@
   };
   var scenes = panels.map(function (el) {
     var pin = el.firstElementChild, mark = make("div", "mark"), fx = make("div", "fx");
-    mark.textContent = el.querySelector("h3").firstChild.textContent.split(":")[0].trim();
+    mark.textContent = el.querySelector("h3 a").firstChild.textContent.split(":")[0].trim();
     mark.setAttribute("aria-hidden", "true"); fx.setAttribute("aria-hidden", "true");
     pin.insertBefore(fx, pin.firstChild); pin.insertBefore(mark, fx);
     return { mark: mark, move: props[el.id] ? props[el.id](fx, el) : null };
@@ -1048,7 +1066,7 @@
   document.getElementById("lang").addEventListener("click", function () {
     var names = document.querySelectorAll(".index a");
     [].forEach.call(rail.children, function (a, i) { a.setAttribute("aria-label", names[i].textContent.trim()); });
-    panels.forEach(function (el, i) { scenes[i].mark.textContent = el.querySelector("h3").firstChild.textContent.split(":")[0].trim(); });
+    panels.forEach(function (el, i) { scenes[i].mark.textContent = el.querySelector("h3 a").firstChild.textContent.split(":")[0].trim(); });
     if (story) { splitWords(); panels.forEach(layout); }
     queue();
   });

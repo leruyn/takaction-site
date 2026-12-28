@@ -137,6 +137,16 @@
         });
       };
     },
+    inkclash: function (fx) {
+      var list = [];
+      for (var i = 0; i < 9; i++) { var n = make("div", "slash"); fx.appendChild(n); list.push(n); }
+      return function (p, w, h) {
+        list.forEach(function (n, i) {
+          var u = (i * .618 + p * (.8 + (i % 3) * .5)) % 1;
+          n.style.transform = "translate(" + (w * (u * 1.5 - .35)) + "px," + (h * ((i * .29) % 1)) + "px) rotate(-18deg) scaleX(" + (.4 + (i % 4) * .3) + ")";
+        });
+      };
+    },
     krog: function (fx) {
       var list = [];
       for (var i = 0; i < 40; i++) { var e = make("div", "ember"); fx.appendChild(e); list.push(e); }
@@ -151,16 +161,6 @@
   };
     // Scenes for the products the home page only shows as cards.
     var extra = {
-      inkclash: function (fx) {
-        var list = [];
-        for (var i = 0; i < 9; i++) { var n = make("div", "slash"); fx.appendChild(n); list.push(n); }
-        return function (p, w, h) {
-          list.forEach(function (n, i) {
-            var u = (i * .618 + p * (.8 + (i % 3) * .5)) % 1;
-            n.style.transform = "translate(" + (w * (u * 1.5 - .35)) + "px," + (h * ((i * .29) % 1)) + "px) rotate(-18deg) scaleX(" + (.4 + (i % 4) * .3) + ")";
-          });
-        };
-      },
       meltup: function (fx) {
         var list = [];
         for (var i = 0; i < 28; i++) { var n = make("div", "drop"); fx.appendChild(n); list.push(n); }
@@ -294,7 +294,7 @@
 <div class="wrap intro">
   <div class="copy">
     <img class="icon" src="https://play-lh.googleusercontent.com/lTiqbnicWCLmoQe8ysFGA5iKYje95dNi24FUyRQKBpumkAUPPanMRlsP-Hi38fJR5f1R8d-HChP2eJJidkR9i5g=s256" alt="" width="96" height="96">
-    <h1>CubeSnap: Rubik Solver 3D</h1>
+    <h1>CubeSnap <span class="sub">Rubik Solver 3D</span></h1>
     <p class="tag">Puzzle · AI · 3D</p>
     <p class="lead">Scan your Rubik’s cube with the camera and solve it step by step with 3D guidance and AI Coach.</p>
     <div class="stores"><a class="btn" href="https://play.google.com/store/apps/details?id=com.takaction.cubesnap" target="_blank" rel="noopener">Google Play</a></div>
