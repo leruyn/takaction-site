@@ -41,10 +41,10 @@ NAMES = {
 }
 UI = {
     "vi": {"home": "Trang chủ", "all": "Tất cả sản phẩm", "switch": "English", "feats": "Tính năng",
-           "shots": "Hình ảnh", "art": "Hình minh họa", "other": "Sản phẩm khác", "soon": "Sắp ra mắt", "web": "Chơi trên web", "video": "video giới thiệu",
+           "shots": "Hình ảnh", "art": "Hình minh họa", "other": "Sản phẩm khác", "soon": "Sắp ra mắt", "web": "Chơi trên web", "store_get": "Tải trên", "store_soon": "Sắp ra mắt trên", "video": "video giới thiệu",
            "prev": "Ảnh trước", "next": "Ảnh sau"},
     "en": {"home": "Home", "all": "All products", "switch": "Tiếng Việt", "feats": "Features",
-           "shots": "Screenshots", "art": "Illustrations", "other": "More from Takaction", "soon": "Coming soon", "web": "Play in browser", "video": "intro video",
+           "shots": "Screenshots", "art": "Illustrations", "other": "More from Takaction", "soon": "Coming soon", "web": "Play in browser", "store_get": "Get it on", "store_soon": "Coming soon to", "video": "intro video",
            "prev": "Previous screenshot", "next": "Next screenshot"},
 }
 # Scene colours, the same as on the home page.
@@ -85,6 +85,16 @@ h1 .sub{display:block;margin-top:6px;font-size:.45em;font-weight:500;opacity:.8}
 .stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:12px 22px;border-radius:12px;background:#fff;color:#111;font-weight:500;text-decoration:none}
 .btn:hover{text-decoration:underline}
+.btn.store{min-height:56px;min-width:188px;gap:12px;padding:8px 20px 8px 18px}
+.btn.store svg{width:24px;height:24px;flex:none}
+.st{display:flex;flex-direction:column;line-height:1.2;text-align:left}
+.st small{font-size:.72rem;font-weight:400;opacity:.8}
+.st b{font-size:1.05rem;font-weight:600;white-space:nowrap}
+a.btn.store{transition:transform .2s ease,opacity .2s ease}
+a.btn.store:hover{text-decoration:none;opacity:.92;transform:translateY(-2px)}
+.btn.soon{background:rgba(255,255,255,.1);color:#fff;border:1px dashed rgba(255,255,255,.55);cursor:default}
+.btn.soon:hover{text-decoration:none}
+@media (max-width:480px){.btn.store{flex:1 1 140px;min-width:0;gap:8px;padding:8px 10px;justify-content:center}}
 .btn.off{background:none;color:#fff;border:1px solid rgba(255,255,255,.4)}
 .lead-shot{justify-self:center}
 .lead-shot img{border-radius:18px;box-shadow:0 40px 70px -35px rgba(0,0,0,.75);height:auto;width:auto;max-height:560px}
@@ -345,6 +355,10 @@ VIDEOS = {"inkclash": ("/assets/video/ink-clash-v2-{lang}", 1280, 720),
           "meltup": ("/assets/video/melt-up-{lang}", 720, 1280)}
 
 
+PLAY_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19a1 1 0 0 0 1.5.86L21 12 5.5 1.64A1 1 0 0 0 4 2.5z"/></svg>'
+APPLE_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9s-1.900-.9-3.200-.8c-1.600 0-3.100 1-4 2.400-1.700 3-.4 7.300 1.200 9.700.8 1.200 1.800 2.500 3 2.400 1.200 0 1.700-.8 3.200-.8s1.900.8 3.200.8 2.200-1.200 3-2.300c.9-1.300 1.300-2.700 1.300-2.700s-2.600-1-2.600-4zM14 5.600c.7-.8 1.100-2 1-3.100-1 0-2.200.7-2.900 1.500-.6.7-1.200 1.900-1 3 1.100.1 2.200-.6 2.900-1.400z"/></svg>'
+
+
 def store_links(source):
     """Return {key: url} from the LINKS object in index.html; empty values are left out."""
     table = source[source.index("var LINKS = {"):source.index("};", source.index("var LINKS = {"))]
@@ -427,8 +441,14 @@ def page(app_id, lang, cards, text, links, script):
     ld = json.dumps(schema, ensure_ascii=False, indent=1).replace("<", "\\u003c")
 
     # A store shows up only once it has a link; with none, the product is simply "coming soon".
-    buttons = "".join(f'<a class="btn" href="{e(href)}" target="_blank" rel="noopener">{label}</a>'
-                      for href, label in ((play, "Google Play"), (ios, "App Store")) if href)
+    def store(tag, attrs, icon, small, name, extra=""):
+        return (f'<{tag} class="btn store{extra}"{attrs}>{icon}'
+                f'<span class="st"><small>{small}</small><b>{name}</b></span></{tag}>')
+
+    buttons = "".join(store("a", f' href="{e(href)}" target="_blank" rel="noopener"', icon, u["store_get"], name)
+                      for href, icon, name in ((play, PLAY_ICON, "Google Play"), (ios, APPLE_ICON, "App Store")) if href)
+    if play and not ios:  # out on Android, iOS still to come
+        buttons += store("span", "", APPLE_ICON, u["store_soon"], "App Store", " soon")
     web = links.get("web." + app_id)  # playable in the browser counts as released
     buttons = buttons or ("" if web else f'<span class="btn off">{u["soon"]}</span>')
     if web:
