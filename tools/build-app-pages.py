@@ -44,7 +44,7 @@ UI = {
            "shots": "Hình ảnh", "art": "Hình minh họa", "other": "Sản phẩm khác", "soon": "Sắp ra mắt", "web": "Chơi trên web", "store_get": "Tải trên", "store_soon": "Sắp ra mắt trên", "video": "video giới thiệu",
            "prev": "Ảnh trước", "next": "Ảnh sau"},
     "en": {"home": "Home", "all": "All products", "switch": "Tiếng Việt", "feats": "Features",
-           "shots": "Screenshots", "art": "Illustrations", "other": "More from Takaction", "soon": "Coming soon", "web": "Play in browser", "store_get": "Get it on", "store_soon": "Coming soon to", "video": "intro video",
+           "shots": "Screenshots", "art": "Illustrations", "other": "More from Tekaction", "soon": "Coming soon", "web": "Play in browser", "store_get": "Get it on", "store_soon": "Coming soon to", "video": "intro video",
            "prev": "Previous screenshot", "next": "Next screenshot"},
 }
 # Scene colours, the same as on the home page.
@@ -406,7 +406,7 @@ def page(app_id, lang, cards, text, links, script):
     desc = t[f"{prefix}_d"]
     feats = [t[k] for k in sorted((k for k in t if re.fullmatch(prefix + r"_f\d+", k)),
                                   key=lambda k: int(k.rsplit("f", 1)[1]))]
-    title = f"{name} — {titles[lang]} | Takaction"
+    title = f"{name} — {titles[lang]} | Tekaction"
     canonical = SITE + path_of(slug, lang)
     icon = url(c["icon"]) if c["icon"] else None
     image = (icon if icon.startswith("http") else SITE + icon) if icon else f"{SITE}/assets/logo-512.png"
@@ -420,7 +420,7 @@ def page(app_id, lang, cards, text, links, script):
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Takaction", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 1, "name": "Tekaction", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": name, "item": canonical},
         ],
     }]
@@ -437,7 +437,7 @@ def page(app_id, lang, cards, text, links, script):
             "image": image,
             "screenshot": [s if s.startswith("http") else SITE + s for s, _ in shots],
             "installUrl": play or ios,
-            "author": {"@type": "Organization", "name": "Takaction", "url": SITE + "/"},
+            "author": {"@type": "Organization", "name": "Tekaction", "url": SITE + "/"},
         })
     ld = json.dumps(schema, ensure_ascii=False, indent=1).replace("<", "\\u003c")
 
@@ -508,7 +508,7 @@ def page(app_id, lang, cards, text, links, script):
 <link rel="canonical" href="{canonical}">
 {alternates(path_of(slug, "vi"), path_of(slug, "en"))}
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Takaction">
+<meta property="og:site_name" content="Tekaction">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canonical}">
@@ -560,7 +560,7 @@ def page(app_id, lang, cards, text, links, script):
 <footer><div class="wrap">
   <a href="/privacy/{slug}/">{e(t["policy"])}</a>
   {support}
-  <a href="/">© Takaction · {u["home"]}</a>
+  <a href="/">© Tekaction · {u["home"]}</a>
 </div></footer>
 </body>
 </html>

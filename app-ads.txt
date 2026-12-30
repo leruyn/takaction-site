@@ -1,4 +1,4 @@
-# app-ads.txt for Takaction
+# app-ads.txt for Tekaction
 #
 # Serve at the ROOT of the domain you set as "Website" on the Google Play
 # developer page / store listings:  https://YOUR-DOMAIN/app-ads.txt

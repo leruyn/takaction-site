@@ -1,4 +1,4 @@
-# Netlify config for the Takaction static site.
+# Netlify config for the Tekaction static site.
 # No build step: the repo root is the site. Pretty URLs are on by default,
 # so /privacy/cubesnap/ serves privacy/cubesnap/index.html.
 

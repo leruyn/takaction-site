@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate bilingual (EN/VI) privacy policy pages for each Takaction app.
+"""Generate bilingual (EN/VI) privacy policy pages for each Tekaction app.
 
 Run from anywhere:  python3 tools/build-policies.py
 Output: privacy/<slug>/index.html  (+ privacy/policy.css)
@@ -13,7 +13,7 @@ import pathlib
 # ---------------------------------------------------------------- CONFIG
 CONTACT_EMAIL = "takcationsupport@gmail.com"
 LAST_UPDATED = "2026-11-14"
-DEVELOPER = "Takaction"
+DEVELOPER = "Tekaction"
 PLAY_DEV = "https://play.google.com/store/apps/dev?id=4733093585231168003"
 # ---------------------------------------------------------------------
 
